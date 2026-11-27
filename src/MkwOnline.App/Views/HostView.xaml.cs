@@ -1,4 +1,4 @@
-using System.Diagnostics;
+﻿using System.Diagnostics;
 using System.Runtime.InteropServices;
 using System.Windows;
 using System.Windows.Controls;
@@ -12,6 +12,7 @@ using MkwOnline.Core.Hosting;
 using MkwOnline.Core.Networking;
 using MkwOnline.Core.Relay;
 using MkwOnline.Core.ZeroTier;
+using Lang = MkwOnline.App.Theme.Lang;
 
 namespace MkwOnline.App.Views;
 
@@ -457,12 +458,26 @@ public partial class HostView : UserControl, IPage
     {
         ShieldOn.IsChecked = net.GameOnly;
         ShieldOff.IsChecked = !net.GameOnly;
-        ShieldOn.ToolTip = net.GameOnly
-            ? "Protection active : entre les joueurs, seul Mario Kart passe (UDP 49152 et 35000). Le reste de vos PC est invisible."
-            : "Activer la protection : seul Mario Kart passera entre les joueurs.";
+        // Bulles d'aide : ce que fait le bouton, et surtout QUAND l'utiliser (protection = toujours ; sans = dépannage).
+        ShieldOn.ToolTip = ShieldTip(net.GameOnly ? "Shield.On.Title" : "Shield.Enable.Title", "Shield.On.Text", "Shield.On.When");
         ShieldOff.ToolTip = net.GameOnly
-            ? "Sans protection : tout passe entre les joueurs. Seulement si le jeu ne marche pas protégé."
-            : "Attention : sans protection, les joueurs acceptés peuvent atteindre vos PC en entier.";
+            ? ShieldTip("Shield.Off.Title", "Shield.Off.Text", "Shield.Off.When")
+            : ShieldTip("Shield.IsOff.Title", "Shield.IsOff.Text", "Shield.IsOff.When");
+    }
+
+    /// <summary>Bulle d'aide en trois parties : titre en gras, explication, puis « quand l'utiliser ».</summary>
+    private static StackPanel ShieldTip(string title, string text, string when)
+    {
+        TextBlock Line(string key, bool bold = false, double top = 0, double opacity = 1) => new()
+        {
+            Text = Lang.T(key), TextWrapping = TextWrapping.Wrap, FontWeight = bold ? FontWeights.Bold : FontWeights.Normal,
+            FontSize = bold ? 13.5 : 12.5, LineHeight = 18, Margin = new Thickness(0, top, 0, 0), Opacity = opacity,
+        };
+        return new StackPanel
+        {
+            MaxWidth = 330, Margin = new Thickness(2, 4, 2, 4),
+            Children = { Line(title, bold: true), Line(text, top: 6), Line(when, top: 8, opacity: 0.8) },
+        };
     }
 
     /// <summary>Sans protection, on le rappelle sous le titre, en orange : ça ne doit jamais passer inaperçu.</summary>
@@ -478,7 +493,7 @@ public partial class HostView : UserControl, IPage
         var on = sender == ShieldOn;
         if (on == net.GameOnly) return;
         await _s.Central!.SetGameOnlyAsync(net.Id, on);
-        _s.Post(on ? "Protection activée : seul le jeu passe." : "Protection coupée : tout est ouvert entre les joueurs.", isError: !on);
+        _s.Post(Lang.T(on ? "Shield.Posted.On" : "Shield.Posted.Off"), isError: !on);
         await LoadSessionsAsync(net.Id);
     });
 

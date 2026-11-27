@@ -112,4 +112,16 @@
     <sys:String x:Key="S.Update.Installing" xml:space="preserve">Installazione della versione {0}…</sys:String>
     <sys:String x:Key="S.Update.Done" xml:space="preserve">MKW Online è aggiornato (versione {0}).</sys:String>
     <sys:String x:Key="S.Update.Done.Notes" xml:space="preserve">MKW Online è aggiornato (versione {0}): {1}</sys:String>
+    <sys:String x:Key="S.Shield.On.Title" xml:space="preserve">Protezione attiva (consigliato)</sys:String>
+    <sys:String x:Key="S.Shield.Enable.Title" xml:space="preserve">Riattiva la protezione (consigliato)</sys:String>
+    <sys:String x:Key="S.Shield.On.Text" xml:space="preserve">Tra i giocatori passa solo il gioco (e il ping che misura la connessione). I vostri PC restano invisibili gli uni agli altri: niente condivisione di file, niente desktop remoto, nient&apos;altro.</sys:String>
+    <sys:String x:Key="S.Shield.On.When" xml:space="preserve">Da tenere sempre attiva: non rallenta il gioco.</sys:String>
+    <sys:String x:Key="S.Shield.Off.Title" xml:space="preserve">Senza protezione (risoluzione problemi)</sys:String>
+    <sys:String x:Key="S.Shield.Off.Text" xml:space="preserve">Tutto passa tra i PC della partita, come in una rete di casa. Solo i giocatori che hai accettato vi hanno accesso, e il firewall di Windows resta attivo su ogni PC.</sys:String>
+    <sys:String x:Key="S.Shield.Off.When" xml:space="preserve">Solo se il gioco non funziona con la protezione (i giocatori sono connessi ma non si vedono nel gioco). Riattivala dopo la prova.</sys:String>
+    <sys:String x:Key="S.Shield.IsOff.Title" xml:space="preserve">Protezione disattivata</sys:String>
+    <sys:String x:Key="S.Shield.IsOff.Text" xml:space="preserve">Tutto passa tra i PC della partita. Solo i giocatori che hai accettato vi hanno accesso, e il firewall di Windows resta attivo.</sys:String>
+    <sys:String x:Key="S.Shield.IsOff.When" xml:space="preserve">Se ora il gioco funziona, riattiva comunque la protezione a fine partita e segnalalo: verrà corretta.</sys:String>
+    <sys:String x:Key="S.Shield.Posted.On" xml:space="preserve">Protezione attiva: tra i giocatori passa solo il gioco.</sys:String>
+    <sys:String x:Key="S.Shield.Posted.Off" xml:space="preserve">Protezione disattivata: tra i giocatori accettati passa tutto. Riattivala dopo la prova.</sys:String>
 </ResourceDictionary>
