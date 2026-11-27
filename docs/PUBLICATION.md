@@ -41,7 +41,7 @@ Un seul dépôt **public**, `KuatoSoft/MKWOnline` (dans `tools/update-repo.txt`)
 
 Réglages à faire une fois (*Settings*) :
 - **General → Releases → Enable release immutability** : une release publiée ne peut plus être modifiée.
-- **Rules → Rulesets → New branch ruleset** sur la branche par défaut : *Restrict deletions*, *Block force pushes*, *Require a pull request before merging*. Le mainteneur se met en *Bypass list* pour pousser lui-même ; le **jeton de publication, lui, ne peut pas pousser de code** dans la branche protégée.
+- **Rules → Rulesets → New ruleset → New branch ruleset** sur la branche par défaut : *Restrict deletions* et *Block force pushes* (l'historique publié ne peut plus être effacé ni réécrit). Le jeton agit au nom du mainteneur : il pourrait pousser du code, mais **jamais faire installer une version non signée** (section 3).
 - **Security → Private vulnerability reporting : Enable** (voir `SECURITY.md`).
 - **Code security → Secret scanning** et **Push protection** : activés (gratuit pour un dépôt public).
 
