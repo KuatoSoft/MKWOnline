@@ -399,8 +399,10 @@ public sealed class AppServices : IDisposable
         var game = Game ?? throw new InvalidOperationException("Choisissez le dossier du jeu dans Réglages.");
         var ip = NetworkAdapters.ResolveLanIp(Settings.AdapterId, zeroTierIp, NetworkAdapters.List())
                  ?? throw new InvalidOperationException("Aucune IP disponible pour le jeu. Vérifiez la carte réseau dans Réglages.");
-        var mods = (partyMods ?? []).ToList();
-        if (!string.IsNullOrWhiteSpace(Settings.ModName)) mods.Add(Settings.ModName);
+        // Mods de la partie + mods perso de ce PC (activés dans le jeu, ou choisis dans Réglages) : rien n'est retiré du jeu.
+        var personal = game.EnabledMods().ToList();
+        if (!string.IsNullOrWhiteSpace(Settings.ModName)) personal.Add(Settings.ModName);
+        var mods = GameLauncher.ModsToLoad(partyMods ?? [], personal);
         var missing = MkwOnline.Core.Hosting.PartyMods.Missing(MkwOnline.Core.Hosting.PartyMods.Clean(partyMods), game.ListMods());
         GameLauncher.Start(game, mods, ip);
         Journal.Write($"Jeu lancé (IP {ip}){(mods.Count > 0 ? ", mods : " + string.Join(", ", GameLauncher.ModArguments(mods, game.ListMods())) : "")}.");

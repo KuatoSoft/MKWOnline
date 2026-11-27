@@ -58,6 +58,15 @@ public static class GameLauncher
         return Process.Start(start) ?? throw new InvalidOperationException("Le jeu n'a pas pu démarrer.");
     }
 
+    /// <summary>
+    /// Mods à charger au lancement : ceux de la partie (demandés à tous les joueurs) PLUS ceux que le joueur a activés
+    /// lui-même dans son jeu (mkw.ini). Un mod perso (graphismes allégés…) décoché dans la partie reste donc chargé chez lui :
+    /// décocher veut dire « pas demandé aux autres », jamais « désactivé dans mon jeu ». Les réglages du jeu ne sont pas touchés.
+    /// </summary>
+    public static IReadOnlyList<string> ModsToLoad(IEnumerable<string> partyMods, IEnumerable<string> personalMods)
+        => partyMods.Concat(personalMods).Where(m => !string.IsNullOrWhiteSpace(m))
+            .Distinct(StringComparer.OrdinalIgnoreCase).ToList();
+
     /// <summary>Les mods à passer au jeu : ceux demandés qui sont installés, avec le nom exact du dossier.</summary>
     public static IReadOnlyList<string> ModArguments(IEnumerable<string> wanted, IReadOnlyList<string> installed)
         => Hosting.PartyMods.Clean(wanted)

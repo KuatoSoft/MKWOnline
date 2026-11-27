@@ -132,4 +132,16 @@ public class GameTests
         Assert.Null(NetworkAdapters.ResolveLanIp("{carte-debranchee}", "172.30.1.130", cards));
         Assert.Null(NetworkAdapters.ResolveLanIp(AppSettings.AutoAdapter, null, cards));
     }
+
+    [Fact]
+    public void A_personal_mod_unticked_in_the_party_is_still_loaded_in_my_game()
+    {
+        // Le mod « graphismes allégés » n'est pas demandé aux autres, mais reste chargé chez moi.
+        var mods = GameLauncher.ModsToLoad(["200cc"], ["LowGraphics", "200CC"]);
+        Assert.Equal(["200cc", "LowGraphics"], mods);
+    }
+
+    [Fact]
+    public void Without_party_mods_my_own_mods_are_still_loaded()
+        => Assert.Equal(["LowGraphics"], GameLauncher.ModsToLoad([], ["LowGraphics", " "]));
 }
