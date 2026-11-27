@@ -558,7 +558,7 @@ public partial class MainWindow : Window
         _updateTimer.Start();
         // Juste après une mise à jour : on dit ce qui a changé, une seule fois.
         if (WhatsNew.Take() is { } news)
-            _s.Post(news.Notes.Length > 0 ? Lang.F("Update.Done.Notes", news.Version, news.Notes) : Lang.F("Update.Done", news.Version));
+            { var notes = MkwOnline.Core.Updates.ReleaseNotes.ForLanguage(news.Notes, Lang.Current); _s.Post(notes.Length > 0 ? Lang.F("Update.Done.Notes", news.Version, notes) : Lang.F("Update.Done", news.Version)); }
     }
 
     private void ShowUpdate()
@@ -574,7 +574,7 @@ public partial class MainWindow : Window
             _ => Lang.F("Update.Ready", m.Version),
         };
         UpdateButton.Visibility = _updates.State == UpdateState.Ready ? Visibility.Visible : Visibility.Collapsed;
-        UpdateBox.ToolTip = m.Notes.Length > 0 ? m.Notes : null;
+        var tip = MkwOnline.Core.Updates.ReleaseNotes.ForLanguage(m.Notes, Lang.Current); UpdateBox.ToolTip = tip.Length > 0 ? tip : null;
     }
 
     private void UpdateRestart_Click(object sender, RoutedEventArgs e) => InstallUpdate();
