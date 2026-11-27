@@ -1,0 +1,55 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\MkwOnline.Core\MkwOnline.Core.csproj" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <AssemblyName>MKWOnline</AssemblyName>
+    <RootNamespace>MkwOnline.App</RootNamespace>
+    <Product>MKW Online</Product>
+    <!-- Version : reste 1.0.0 tant qu'aucune version n'est publiée sur GitHub (publier.ps1 -Remplacer refait la même).
+         Ensuite, augmentée à chaque publication (1.0.1, 1.0.2…). Affichée en bas à droite avec l'heure de compilation,
+         elle donne aussi le nom du dossier de la release : Releases\MKW Online 1.0.0. -->
+
+    <Version>1.0.0</Version>
+    <!-- Icône de l'exe (explorateur, raccourci). Dessinée par tools\IconGen, source vectorielle : Theme\AppIcon.svg. -->
+    <ApplicationIcon>Theme\AppIcon.ico</ApplicationIcon>
+    <!-- AssemblyName reste « MKWOnline » (les adresses pack://application:,,,/MKWOnline;… en dépendent) :
+         publier.ps1 renomme l'exe en « MKW Online.exe ». -->
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Date et heure de compilation : deux exe différents ne se confondent jamais, même à numéro égal. -->
+    <AssemblyMetadata Include="BuildStamp" Value="$([System.DateTime]::Now.ToString('yyyy-MM-ddTHH:mm'))" />
+  </ItemGroup>
+
+  <!-- Mises à jour : le dépôt GitHub des versions, et la clé PUBLIQUE qui vérifie leur signature (tools\, pas des secrets).
+       Sans l'un des deux (copie de développement), l'outil ne se met jamais à jour. NE JAMAIS les changer à la légère :
+       les copies déjà distribuées ne feraient plus confiance aux nouvelles versions. -->
+  <PropertyGroup>
+    <UpdateRepoFile>$(MSBuildThisFileDirectory)..\..\tools\update-repo.txt</UpdateRepoFile>
+    <UpdateKeyFile>$(MSBuildThisFileDirectory)..\..\tools\update-public-key.txt</UpdateKeyFile>
+    <!-- Adresse du relais Cloudflare intégrée à l'exe : fichier LOCAL, jamais dans git (voir .gitignore). -->
+    <RelayUrlFile>$(MSBuildThisFileDirectory)..\..\tools\relay-url.txt</RelayUrlFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <AssemblyMetadata Include="UpdateRepository" Value="$([System.IO.File]::ReadAllText('$(UpdateRepoFile)').Trim())" Condition="Exists('$(UpdateRepoFile)')" />
+    <AssemblyMetadata Include="UpdatePublicKey" Value="$([System.IO.File]::ReadAllText('$(UpdateKeyFile)').Trim())" Condition="Exists('$(UpdateKeyFile)')" />
+    <AssemblyMetadata Include="RelayUrl" Value="$([System.IO.File]::ReadAllText('$(RelayUrlFile)').Trim())" Condition="Exists('$(RelayUrlFile)')" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Polices de la maquette (Inter, JetBrains Mono), intégrées à l'exe. Licences dans Theme/Fonts. -->
+    <Resource Include="Theme\Fonts\*.otf" />
+    <Resource Include="Theme\Fonts\*.ttf" />
+    <!-- Icône de la fenêtre (barre des tâches, Alt+Tab). -->
+    <Resource Include="Theme\AppIcon.ico" />
+  </ItemGroup>
+
+</Project>

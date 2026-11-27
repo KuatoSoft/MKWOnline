@@ -1,0 +1,17 @@
+﻿<Application x:Class="MkwOnline.App.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <!-- [0] Couleurs : remplacées au démarrage par Colors.Light ou Colors.Dark (ThemeManager) -->
+                <ResourceDictionary Source="Theme/Colors.Light.xaml" />
+                <!-- Styles des contrôles (inclut les icônes) -->
+                <ResourceDictionary Source="Theme/Controls.xaml" />
+                <!-- Logo de l'outil (spirale), généré par tools\IconGen avec l'icône de l'exe -->
+                <ResourceDictionary Source="Theme/AppLogo.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+            <BooleanToVisibilityConverter x:Key="Vis" />
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

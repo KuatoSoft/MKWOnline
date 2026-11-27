@@ -1,0 +1,115 @@
+﻿<!-- Genere par generer.ps1 depuis textes.tsv : ne pas modifier a la main. -->
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=System.Runtime">
+    <sys:String x:Key="S.Welcome.Lang.Title" xml:space="preserve">Sprache</sys:String>
+    <sys:String x:Key="S.Welcome.Lang.Text" xml:space="preserve">Wähle die Sprache der App. Du kannst sie jederzeit in den Einstellungen ändern.</sys:String>
+    <sys:String x:Key="S.Step.Language" xml:space="preserve">Sprache</sys:String>
+    <sys:String x:Key="S.Step.Discord" xml:space="preserve">Discord</sys:String>
+    <sys:String x:Key="S.Step.ZeroTier" xml:space="preserve">ZeroTier</sys:String>
+    <sys:String x:Key="S.Step.Firewall" xml:space="preserve">Firewall</sys:String>
+    <sys:String x:Key="S.Step.Game" xml:space="preserve">Spiel</sys:String>
+    <sys:String x:Key="S.Step.Ready" xml:space="preserve">Fertig</sys:String>
+    <sys:String x:Key="S.Welcome.01" xml:space="preserve">Willkommen!</sys:String>
+    <sys:String x:Key="S.Welcome.02" xml:space="preserve">Ein paar kurze Schritte, nur einmal. Wir beginnen mit deinem Discord-Konto.</sys:String>
+    <sys:String x:Key="S.Welcome.03" xml:space="preserve">Mit Discord anmelden</sys:String>
+    <sys:String x:Key="S.Welcome.04" xml:space="preserve">Nur dein Discord-Name und -Bild, sonst nichts. Nur für Mitglieder des Servers.</sys:String>
+    <sys:String x:Key="S.Welcome.05" xml:space="preserve">Ohne Discord fortfahren</sys:String>
+    <sys:String x:Key="S.Welcome.06" xml:space="preserve">Dein Name, ohne Discord</sys:String>
+    <sys:String x:Key="S.Welcome.07" xml:space="preserve">Wird in deiner Zeile angezeigt, wenn du hostest.</sys:String>
+    <sys:String x:Key="S.Welcome.08" xml:space="preserve">Ohne Discord kannst du trotzdem Spielen beitreten (Code oder Beitreten-Knopf). Aber:</sys:String>
+    <sys:String x:Key="S.Welcome.09" xml:space="preserve">• deine Spiele werden nicht auf Discord angekündigt&#x0a;• keine Liste der Spiele und Spieler&#x0a;• der Host sieht „Spieler-xxxx“ statt deines Namens</sys:String>
+    <sys:String x:Key="S.Welcome.10" xml:space="preserve">Anmelden geht später in den Einstellungen.</sys:String>
+    <sys:String x:Key="S.Welcome.11" xml:space="preserve">Das Netzwerk, das die Spieler verbindet, als wären sie bei dir zu Hause. Kostenlos, ohne Konto zum Spielen.</sys:String>
+    <sys:String x:Key="S.Welcome.12" xml:space="preserve">ZeroTier installieren</sys:String>
+    <sys:String x:Key="S.Welcome.13" xml:space="preserve">Offizielle Version, Signatur geprüft. Windows fragt einmal nach „Ja“.</sys:String>
+    <sys:String x:Key="S.Welcome.14" xml:space="preserve">Firewall</sys:String>
+    <sys:String x:Key="S.Welcome.15" xml:space="preserve">Eine Windows-Erlaubnis, nur einmal. Ohne sie können andere Spieler dir im Spiel nicht beitreten.</sys:String>
+    <sys:String x:Key="S.Welcome.16" xml:space="preserve">Noch nicht erlaubt</sys:String>
+    <sys:String x:Key="S.Welcome.17" xml:space="preserve">Spiel und Ping erlauben</sys:String>
+    <sys:String x:Key="S.Welcome.18" xml:space="preserve">Windows fragt einmal nach „Ja“.</sys:String>
+    <sys:String x:Key="S.Welcome.19" xml:space="preserve">Öffnet nur das Spiel (UDP 49152 und 35000) und den Ping, nur zwischen den Spielern deiner Spiele. Sonst nichts.</sys:String>
+    <sys:String x:Key="S.Welcome.20" xml:space="preserve">Das Spiel</sys:String>
+    <sys:String x:Key="S.Welcome.21" xml:space="preserve">Der Ordner mit mkw.exe. Die App sucht ihn selbst.</sys:String>
+    <sys:String x:Key="S.Welcome.22" xml:space="preserve">Spielordner</sys:String>
+    <sys:String x:Key="S.Welcome.23" xml:space="preserve">Suchen</sys:String>
+    <sys:String x:Key="S.Welcome.24" xml:space="preserve">Auswählen…</sys:String>
+    <sys:String x:Key="S.Welcome.25" xml:space="preserve">Hosten? (optional)</sys:String>
+    <sys:String x:Key="S.Welcome.26" xml:space="preserve">Um eigene Spiele zu erstellen, brauchst du ein kostenloses ZeroTier-Token. Um nur beizutreten, klicke auf „Überspringen“.</sys:String>
+    <sys:String x:Key="S.Welcome.27" xml:space="preserve">ZeroTier-Token (API Access Token)</sys:String>
+    <sys:String x:Key="S.Welcome.28" xml:space="preserve">Es ist nicht die Network ID. Das Token wird von Windows verschlüsselt.</sys:String>
+    <sys:String x:Key="S.Welcome.29" xml:space="preserve">ZeroTier-Seite öffnen</sys:String>
+    <sys:String x:Key="S.Welcome.30" xml:space="preserve">Speichern</sys:String>
+    <sys:String x:Key="S.Welcome.31" xml:space="preserve">Alles bereit!</sys:String>
+    <sys:String x:Key="S.Welcome.32" xml:space="preserve">Alles lässt sich später in den Einstellungen ändern.</sys:String>
+    <sys:String x:Key="S.Welcome.33" xml:space="preserve">Zurück</sys:String>
+    <sys:String x:Key="S.Welcome.34" xml:space="preserve">Weiter</sys:String>
+    <sys:String x:Key="S.Welcome.Skip" xml:space="preserve">Überspringen</sys:String>
+    <sys:String x:Key="S.Welcome.Go" xml:space="preserve">Los geht&apos;s</sys:String>
+    <sys:String x:Key="S.Welcome.Discord.Connected" xml:space="preserve">{0} · angemeldet</sys:String>
+    <sys:String x:Key="S.Welcome.Discord.Shown" xml:space="preserve">Dein Discord-Name und -Bild werden angezeigt. Abmelden geht in den Einstellungen.</sys:String>
+    <sys:String x:Key="S.Welcome.Discord.Browser" xml:space="preserve">Schließe die Anmeldung im Browser ab…</sys:String>
+    <sys:String x:Key="S.Welcome.Token.Already" xml:space="preserve">Token bereits gespeichert, von Windows verschlüsselt.</sys:String>
+    <sys:String x:Key="S.Welcome.Token.Checking" xml:space="preserve">Prüfung bei ZeroTier…</sys:String>
+    <sys:String x:Key="S.Welcome.Token.Saved" xml:space="preserve">Token gespeichert, von Windows verschlüsselt.</sys:String>
+    <sys:String x:Key="S.Welcome.Zt.Ready" xml:space="preserve">ZeroTier ist bereit · {0}</sys:String>
+    <sys:String x:Key="S.Welcome.Zt.Starting" xml:space="preserve">Installiert, wird gestartet…</sys:String>
+    <sys:String x:Key="S.Welcome.Zt.Missing" xml:space="preserve">Noch nicht installiert</sys:String>
+    <sys:String x:Key="S.Welcome.Zt.InstalledNotReady" xml:space="preserve">ZeroTier ist installiert. Falls es nicht bereit ist, öffne einmal die ZeroTier-App.</sys:String>
+    <sys:String x:Key="S.Welcome.Zt.InstalledReady" xml:space="preserve">ZeroTier ist installiert und bereit.</sys:String>
+    <sys:String x:Key="S.Welcome.Ping.Allowed" xml:space="preserve">Spiel und Ping erlaubt</sys:String>
+    <sys:String x:Key="S.Welcome.Ping.Ok" xml:space="preserve">Erledigt: Andere Spieler können dir beitreten.</sys:String>
+    <sys:String x:Key="S.Welcome.Game.NotFound" xml:space="preserve">Spiel nicht gefunden: Wähle den Ordner mit mkw.exe</sys:String>
+    <sys:String x:Key="S.Welcome.Game.Found" xml:space="preserve">Spiel gefunden</sys:String>
+    <sys:String x:Key="S.Welcome.Game.Searching" xml:space="preserve">Spiel wird gesucht…</sys:String>
+    <sys:String x:Key="S.Welcome.Game.Dialog" xml:space="preserve">Ordner mit mkw.exe</sys:String>
+    <sys:String x:Key="S.Welcome.Game.NoExe" xml:space="preserve">mkw.exe ist nicht in diesem Ordner.</sys:String>
+    <sys:String x:Key="S.Welcome.Zt.Part1" xml:space="preserve">1 von 2 · Installieren</sys:String>
+    <sys:String x:Key="S.Welcome.Zt.Part2" xml:space="preserve">2 von 2 · Token zum Hosten</sys:String>
+    <sys:String x:Key="S.Welcome.Tok.1" xml:space="preserve">Öffne die ZeroTier-Seite und wähle [To Legacy Central].</sys:String>
+    <sys:String x:Key="S.Welcome.Tok.2" xml:space="preserve">Melde dich mit [Google], [GitHub] oder [Microsoft] an. Beim ersten Mal wird dein Konto erstellt.</sys:String>
+    <sys:String x:Key="S.Welcome.Tok.3" xml:space="preserve">Öffne den Reiter &lt;Account&gt;.</sys:String>
+    <sys:String x:Key="S.Welcome.Tok.4" xml:space="preserve">Klicke unter „API Access Tokens“ auf [New Token], kopiere das Token und füge es unten ein.</sys:String>
+    <sys:String x:Key="S.Welcome.Tok.Ready" xml:space="preserve">Du kannst deine Spiele erstellen. Token später ändern: Einstellungen.</sys:String>
+    <sys:String x:Key="S.Welcome.Tok.Replace" xml:space="preserve">Token ersetzen</sys:String>
+    <sys:String x:Key="S.Sum.Discord" xml:space="preserve">• Discord: {0}</sys:String>
+    <sys:String x:Key="S.Sum.Connected" xml:space="preserve">angemeldet ({0})</sys:String>
+    <sys:String x:Key="S.Sum.NotConnected" xml:space="preserve">nicht angemeldet (Einstellungen)</sys:String>
+    <sys:String x:Key="S.Sum.Pseudo" xml:space="preserve">• Name: {0}</sys:String>
+    <sys:String x:Key="S.Sum.NoPseudo" xml:space="preserve">nicht gewählt</sys:String>
+    <sys:String x:Key="S.Sum.ZeroTier" xml:space="preserve">• ZeroTier: {0}</sys:String>
+    <sys:String x:Key="S.Sum.Ready" xml:space="preserve">bereit</sys:String>
+    <sys:String x:Key="S.Sum.ToInstall" xml:space="preserve">zu installieren (Einstellungen)</sys:String>
+    <sys:String x:Key="S.Sum.Firewall" xml:space="preserve">• Firewall: {0}</sys:String>
+    <sys:String x:Key="S.Sum.FwOk" xml:space="preserve">Spiel und Ping erlaubt</sys:String>
+    <sys:String x:Key="S.Sum.FwNo" xml:space="preserve">nicht erlaubt (Einstellungen, oder beim ersten Spielstart)</sys:String>
+    <sys:String x:Key="S.Sum.Game" xml:space="preserve">• Spiel: {0}</sys:String>
+    <sys:String x:Key="S.Sum.Found" xml:space="preserve">gefunden</sys:String>
+    <sys:String x:Key="S.Sum.ToChoose" xml:space="preserve">auszuwählen (Einstellungen)</sys:String>
+    <sys:String x:Key="S.Sum.Host" xml:space="preserve">• Hosten: {0}</sys:String>
+    <sys:String x:Key="S.Sum.HostYes" xml:space="preserve">ja, Token gespeichert</sys:String>
+    <sys:String x:Key="S.Sum.HostNo" xml:space="preserve">nein, nur beitreten</sys:String>
+    <sys:String x:Key="S.Main.01" xml:space="preserve">Minimieren</sys:String>
+    <sys:String x:Key="S.Main.02" xml:space="preserve">Maximieren</sys:String>
+    <sys:String x:Key="S.Main.03" xml:space="preserve">Schließen</sys:String>
+    <sys:String x:Key="S.Main.04" xml:space="preserve">Discord-Konto (Einstellungen)</sys:String>
+    <sys:String x:Key="S.Main.05" xml:space="preserve">Beitreten</sys:String>
+    <sys:String x:Key="S.Main.06" xml:space="preserve">Mein Spiel</sys:String>
+    <sys:String x:Key="S.Main.07" xml:space="preserve">Spieler, die deinem Spiel beitreten möchten</sys:String>
+    <sys:String x:Key="S.Main.08" xml:space="preserve">Einstellungen</sys:String>
+    <sys:String x:Key="S.Main.09" xml:space="preserve">Spiel</sys:String>
+    <sys:String x:Key="S.Main.10" xml:space="preserve">Spiel verlassen</sys:String>
+    <sys:String x:Key="S.Main.11" xml:space="preserve">Warten, bis der Host es fortsetzt</sys:String>
+    <sys:String x:Key="S.Main.12" xml:space="preserve">Verbindung trennen (empfohlen)</sys:String>
+    <sys:String x:Key="S.Main.13" xml:space="preserve">Behalten, ich spiele noch</sys:String>
+    <sys:String x:Key="S.Main.14" xml:space="preserve">Die App bleibt in der Taskleiste und trennt die Verbindung von selbst, wenn Mario Kart geschlossen wird.</sys:String>
+    <sys:String x:Key="S.Main.15" xml:space="preserve">Abbrechen</sys:String>
+    <sys:String x:Key="S.Settings.Language" xml:space="preserve">Sprache der App</sys:String>
+    <sys:String x:Key="S.Settings.LanguageHint" xml:space="preserve">Gilt sofort. Noch nicht übersetzte Bildschirme bleiben auf Französisch.</sys:String>
+    <sys:String x:Key="S.Update.Restart" xml:space="preserve">Neu starten</sys:String>
+    <sys:String x:Key="S.Update.Downloading" xml:space="preserve">Version {0} wird geladen… {1} %</sys:String>
+    <sys:String x:Key="S.Update.Ready" xml:space="preserve">Neue Version {0} bereit</sys:String>
+    <sys:String x:Key="S.Update.Installing" xml:space="preserve">Version {0} wird installiert…</sys:String>
+    <sys:String x:Key="S.Update.Done" xml:space="preserve">MKW Online ist aktuell (Version {0}).</sys:String>
+    <sys:String x:Key="S.Update.Done.Notes" xml:space="preserve">MKW Online ist aktuell (Version {0}): {1}</sys:String>
+</ResourceDictionary>

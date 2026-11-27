@@ -1,0 +1,33 @@
+bin/
+obj/
+.vs/
+*.user
+publish/
+*.secret
+tools/IconGen/out/
+
+# ----- Projet open source : rien de personnel ni de secret dans git -----
+# Adresse du relais intégrée à l'exe (fichier local de chaque développeur)
+tools/relay-url.txt
+# Clés, certificats, jetons
+*.pfx
+*.p12
+*.pvk
+*.snk
+*.key
+*.pem
+*.cer
+*.env
+.env*
+secrets*.json
+*token*.txt
+# Données et journaux de l'outil (réglages, bannis, journal d'un PC)
+data/
+logs/
+*.log
+# Versions construites (dossier Releases et fichiers de publication)
+/releases/
+*.zip
+# Fichiers d'agent et d'éditeur
+.claude/
+CLAUDE.local.md

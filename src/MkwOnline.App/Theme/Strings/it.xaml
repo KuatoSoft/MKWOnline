@@ -1,0 +1,115 @@
+﻿<!-- Genere par generer.ps1 depuis textes.tsv : ne pas modifier a la main. -->
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=System.Runtime">
+    <sys:String x:Key="S.Welcome.Lang.Title" xml:space="preserve">Lingua</sys:String>
+    <sys:String x:Key="S.Welcome.Lang.Text" xml:space="preserve">Scegli la lingua dell&apos;app. Puoi cambiarla in qualsiasi momento nelle Impostazioni.</sys:String>
+    <sys:String x:Key="S.Step.Language" xml:space="preserve">Lingua</sys:String>
+    <sys:String x:Key="S.Step.Discord" xml:space="preserve">Discord</sys:String>
+    <sys:String x:Key="S.Step.ZeroTier" xml:space="preserve">ZeroTier</sys:String>
+    <sys:String x:Key="S.Step.Firewall" xml:space="preserve">Firewall</sys:String>
+    <sys:String x:Key="S.Step.Game" xml:space="preserve">Gioco</sys:String>
+    <sys:String x:Key="S.Step.Ready" xml:space="preserve">Pronto</sys:String>
+    <sys:String x:Key="S.Welcome.01" xml:space="preserve">Benvenuto!</sys:String>
+    <sys:String x:Key="S.Welcome.02" xml:space="preserve">Pochi passaggi, una volta sola. Iniziamo dal tuo account Discord.</sys:String>
+    <sys:String x:Key="S.Welcome.03" xml:space="preserve">Accedi con Discord</sys:String>
+    <sys:String x:Key="S.Welcome.04" xml:space="preserve">Solo il tuo nome e la tua foto Discord, nient&apos;altro. Riservato ai membri del server.</sys:String>
+    <sys:String x:Key="S.Welcome.05" xml:space="preserve">Continua senza Discord</sys:String>
+    <sys:String x:Key="S.Welcome.06" xml:space="preserve">Il tuo nome, senza Discord</sys:String>
+    <sys:String x:Key="S.Welcome.07" xml:space="preserve">Mostrato sulla tua riga quando ospiti.</sys:String>
+    <sys:String x:Key="S.Welcome.08" xml:space="preserve">Senza Discord puoi comunque unirti alle partite (codice o pulsante Unisciti). Ma:</sys:String>
+    <sys:String x:Key="S.Welcome.09" xml:space="preserve">• le tue partite non vengono annunciate su Discord&#x0a;• nessun elenco di partite e giocatori&#x0a;• l&apos;host vede «Giocatore-xxxx» invece del tuo nome</sys:String>
+    <sys:String x:Key="S.Welcome.10" xml:space="preserve">Puoi accedere più tardi nelle Impostazioni.</sys:String>
+    <sys:String x:Key="S.Welcome.11" xml:space="preserve">La rete che collega i giocatori come se fossero a casa tua. Gratis, nessun account per giocare.</sys:String>
+    <sys:String x:Key="S.Welcome.12" xml:space="preserve">Installa ZeroTier</sys:String>
+    <sys:String x:Key="S.Welcome.13" xml:space="preserve">Versione ufficiale, firma verificata. Windows chiede una volta «Sì».</sys:String>
+    <sys:String x:Key="S.Welcome.14" xml:space="preserve">Firewall</sys:String>
+    <sys:String x:Key="S.Welcome.15" xml:space="preserve">Un&apos;autorizzazione di Windows, una volta sola. Senza, gli altri giocatori non possono raggiungerti nel gioco.</sys:String>
+    <sys:String x:Key="S.Welcome.16" xml:space="preserve">Non ancora autorizzato</sys:String>
+    <sys:String x:Key="S.Welcome.17" xml:space="preserve">Consenti gioco e ping</sys:String>
+    <sys:String x:Key="S.Welcome.18" xml:space="preserve">Windows chiede una volta «Sì».</sys:String>
+    <sys:String x:Key="S.Welcome.19" xml:space="preserve">Apre solo il gioco (UDP 49152 e 35000) e il ping, solo tra i giocatori delle tue partite. Nient&apos;altro.</sys:String>
+    <sys:String x:Key="S.Welcome.20" xml:space="preserve">Il gioco</sys:String>
+    <sys:String x:Key="S.Welcome.21" xml:space="preserve">La cartella che contiene mkw.exe. L&apos;app la cerca da sola.</sys:String>
+    <sys:String x:Key="S.Welcome.22" xml:space="preserve">Cartella del gioco</sys:String>
+    <sys:String x:Key="S.Welcome.23" xml:space="preserve">Rileva</sys:String>
+    <sys:String x:Key="S.Welcome.24" xml:space="preserve">Scegli…</sys:String>
+    <sys:String x:Key="S.Welcome.25" xml:space="preserve">Ospitare? (facoltativo)</sys:String>
+    <sys:String x:Key="S.Welcome.26" xml:space="preserve">Per creare le tue partite serve un token ZeroTier gratuito. Per unirti e basta, clicca «Salta».</sys:String>
+    <sys:String x:Key="S.Welcome.27" xml:space="preserve">Token ZeroTier (API Access Token)</sys:String>
+    <sys:String x:Key="S.Welcome.28" xml:space="preserve">Non è il Network ID. Il token è cifrato da Windows.</sys:String>
+    <sys:String x:Key="S.Welcome.29" xml:space="preserve">Apri la pagina ZeroTier</sys:String>
+    <sys:String x:Key="S.Welcome.30" xml:space="preserve">Salva</sys:String>
+    <sys:String x:Key="S.Welcome.31" xml:space="preserve">Tutto pronto!</sys:String>
+    <sys:String x:Key="S.Welcome.32" xml:space="preserve">Puoi cambiare tutto più tardi nelle Impostazioni.</sys:String>
+    <sys:String x:Key="S.Welcome.33" xml:space="preserve">Indietro</sys:String>
+    <sys:String x:Key="S.Welcome.34" xml:space="preserve">Avanti</sys:String>
+    <sys:String x:Key="S.Welcome.Skip" xml:space="preserve">Salta</sys:String>
+    <sys:String x:Key="S.Welcome.Go" xml:space="preserve">Si parte</sys:String>
+    <sys:String x:Key="S.Welcome.Discord.Connected" xml:space="preserve">{0} · connesso</sys:String>
+    <sys:String x:Key="S.Welcome.Discord.Shown" xml:space="preserve">Verranno mostrati il tuo nome e la tua foto Discord. Puoi disconnetterti nelle Impostazioni.</sys:String>
+    <sys:String x:Key="S.Welcome.Discord.Browser" xml:space="preserve">Completa l&apos;accesso nel browser…</sys:String>
+    <sys:String x:Key="S.Welcome.Token.Already" xml:space="preserve">Token già salvato, cifrato da Windows.</sys:String>
+    <sys:String x:Key="S.Welcome.Token.Checking" xml:space="preserve">Verifica con ZeroTier…</sys:String>
+    <sys:String x:Key="S.Welcome.Token.Saved" xml:space="preserve">Token salvato, cifrato da Windows.</sys:String>
+    <sys:String x:Key="S.Welcome.Zt.Ready" xml:space="preserve">ZeroTier è pronto · {0}</sys:String>
+    <sys:String x:Key="S.Welcome.Zt.Starting" xml:space="preserve">Installato, in avvio…</sys:String>
+    <sys:String x:Key="S.Welcome.Zt.Missing" xml:space="preserve">Non ancora installato</sys:String>
+    <sys:String x:Key="S.Welcome.Zt.InstalledNotReady" xml:space="preserve">ZeroTier è installato. Se non è pronto, apri una volta l&apos;app ZeroTier.</sys:String>
+    <sys:String x:Key="S.Welcome.Zt.InstalledReady" xml:space="preserve">ZeroTier è installato e pronto.</sys:String>
+    <sys:String x:Key="S.Welcome.Ping.Allowed" xml:space="preserve">Gioco e ping consentiti</sys:String>
+    <sys:String x:Key="S.Welcome.Ping.Ok" xml:space="preserve">Fatto: gli altri giocatori potranno raggiungerti.</sys:String>
+    <sys:String x:Key="S.Welcome.Game.NotFound" xml:space="preserve">Gioco non trovato: scegli la cartella che contiene mkw.exe</sys:String>
+    <sys:String x:Key="S.Welcome.Game.Found" xml:space="preserve">Gioco trovato</sys:String>
+    <sys:String x:Key="S.Welcome.Game.Searching" xml:space="preserve">Ricerca del gioco…</sys:String>
+    <sys:String x:Key="S.Welcome.Game.Dialog" xml:space="preserve">Cartella che contiene mkw.exe</sys:String>
+    <sys:String x:Key="S.Welcome.Game.NoExe" xml:space="preserve">mkw.exe non è in questa cartella.</sys:String>
+    <sys:String x:Key="S.Welcome.Zt.Part1" xml:space="preserve">1 di 2 · Installa</sys:String>
+    <sys:String x:Key="S.Welcome.Zt.Part2" xml:space="preserve">2 di 2 · Token per ospitare</sys:String>
+    <sys:String x:Key="S.Welcome.Tok.1" xml:space="preserve">Apri la pagina ZeroTier e scegli [To Legacy Central].</sys:String>
+    <sys:String x:Key="S.Welcome.Tok.2" xml:space="preserve">Accedi con [Google], [GitHub] o [Microsoft]. La prima volta crea il tuo account.</sys:String>
+    <sys:String x:Key="S.Welcome.Tok.3" xml:space="preserve">Vai nella scheda &lt;Account&gt;.</sys:String>
+    <sys:String x:Key="S.Welcome.Tok.4" xml:space="preserve">In «API Access Tokens» clicca [New Token], copia il token e incollalo qui sotto.</sys:String>
+    <sys:String x:Key="S.Welcome.Tok.Ready" xml:space="preserve">Puoi creare le tue partite. Per cambiare token più tardi: Impostazioni.</sys:String>
+    <sys:String x:Key="S.Welcome.Tok.Replace" xml:space="preserve">Sostituisci il token</sys:String>
+    <sys:String x:Key="S.Sum.Discord" xml:space="preserve">• Discord: {0}</sys:String>
+    <sys:String x:Key="S.Sum.Connected" xml:space="preserve">connesso ({0})</sys:String>
+    <sys:String x:Key="S.Sum.NotConnected" xml:space="preserve">non connesso (Impostazioni)</sys:String>
+    <sys:String x:Key="S.Sum.Pseudo" xml:space="preserve">• Nome: {0}</sys:String>
+    <sys:String x:Key="S.Sum.NoPseudo" xml:space="preserve">non scelto</sys:String>
+    <sys:String x:Key="S.Sum.ZeroTier" xml:space="preserve">• ZeroTier: {0}</sys:String>
+    <sys:String x:Key="S.Sum.Ready" xml:space="preserve">pronto</sys:String>
+    <sys:String x:Key="S.Sum.ToInstall" xml:space="preserve">da installare (Impostazioni)</sys:String>
+    <sys:String x:Key="S.Sum.Firewall" xml:space="preserve">• Firewall: {0}</sys:String>
+    <sys:String x:Key="S.Sum.FwOk" xml:space="preserve">gioco e ping consentiti</sys:String>
+    <sys:String x:Key="S.Sum.FwNo" xml:space="preserve">non consentito (Impostazioni, o al primo avvio del gioco)</sys:String>
+    <sys:String x:Key="S.Sum.Game" xml:space="preserve">• Gioco: {0}</sys:String>
+    <sys:String x:Key="S.Sum.Found" xml:space="preserve">trovato</sys:String>
+    <sys:String x:Key="S.Sum.ToChoose" xml:space="preserve">da scegliere (Impostazioni)</sys:String>
+    <sys:String x:Key="S.Sum.Host" xml:space="preserve">• Ospitare: {0}</sys:String>
+    <sys:String x:Key="S.Sum.HostYes" xml:space="preserve">sì, token salvato</sys:String>
+    <sys:String x:Key="S.Sum.HostNo" xml:space="preserve">no, solo unirsi</sys:String>
+    <sys:String x:Key="S.Main.01" xml:space="preserve">Riduci</sys:String>
+    <sys:String x:Key="S.Main.02" xml:space="preserve">Ingrandisci</sys:String>
+    <sys:String x:Key="S.Main.03" xml:space="preserve">Chiudi</sys:String>
+    <sys:String x:Key="S.Main.04" xml:space="preserve">Account Discord (Impostazioni)</sys:String>
+    <sys:String x:Key="S.Main.05" xml:space="preserve">Unisciti</sys:String>
+    <sys:String x:Key="S.Main.06" xml:space="preserve">La mia partita</sys:String>
+    <sys:String x:Key="S.Main.07" xml:space="preserve">Giocatori che vogliono unirsi alla tua partita</sys:String>
+    <sys:String x:Key="S.Main.08" xml:space="preserve">Impostazioni</sys:String>
+    <sys:String x:Key="S.Main.09" xml:space="preserve">Gioco</sys:String>
+    <sys:String x:Key="S.Main.10" xml:space="preserve">Esci dalla partita</sys:String>
+    <sys:String x:Key="S.Main.11" xml:space="preserve">Aspetta che l&apos;host la riprenda</sys:String>
+    <sys:String x:Key="S.Main.12" xml:space="preserve">Disconnetti (consigliato)</sys:String>
+    <sys:String x:Key="S.Main.13" xml:space="preserve">Tienila, sto ancora giocando</sys:String>
+    <sys:String x:Key="S.Main.14" xml:space="preserve">L&apos;app resta nella barra delle applicazioni e si disconnette da sola quando Mario Kart si chiude.</sys:String>
+    <sys:String x:Key="S.Main.15" xml:space="preserve">Annulla</sys:String>
+    <sys:String x:Key="S.Settings.Language" xml:space="preserve">Lingua dell&apos;app</sys:String>
+    <sys:String x:Key="S.Settings.LanguageHint" xml:space="preserve">Si applica subito. Le schermate non ancora tradotte restano in francese.</sys:String>
+    <sys:String x:Key="S.Update.Restart" xml:space="preserve">Riavvia</sys:String>
+    <sys:String x:Key="S.Update.Downloading" xml:space="preserve">Download della versione {0}… {1}%</sys:String>
+    <sys:String x:Key="S.Update.Ready" xml:space="preserve">Nuova versione {0} pronta</sys:String>
+    <sys:String x:Key="S.Update.Installing" xml:space="preserve">Installazione della versione {0}…</sys:String>
+    <sys:String x:Key="S.Update.Done" xml:space="preserve">MKW Online è aggiornato (versione {0}).</sys:String>
+    <sys:String x:Key="S.Update.Done.Notes" xml:space="preserve">MKW Online è aggiornato (versione {0}): {1}</sys:String>
+</ResourceDictionary>

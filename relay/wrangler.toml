@@ -1,0 +1,24 @@
+# Relais MKW Online : Cloudflare Worker + base D1, offre gratuite.
+# Les secrets ne sont JAMAIS écrits ici : voir README.md (« wrangler secret put »).
+name = "mkwonline-relay"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+
+[vars]
+# ID du serveur Discord (clic droit sur le serveur > Copier l'identifiant). Pas un secret.
+GUILD_ID = "A_REMPLIR"
+# ID de l'application Discord (Developer Portal > General Information). Pas un secret.
+DISCORD_CLIENT_ID = "A_REMPLIR"
+# Adresse publique du Worker, sans « / » à la fin (sert au bouton « Rejoindre »).
+PUBLIC_URL = "https://mkwonline-relay.A_REMPLIR.workers.dev"
+# Joueurs max par partie (10 appareils sur l'offre gratuite ZeroTier, hôte compris).
+MAX_PLAYERS = "10"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "mkwonline"
+database_id = "A_REMPLIR"
+
+# Ménage toutes les 5 minutes : une partie dont l'hôte ne donne plus de nouvelles depuis 10 minutes est retirée.
+[triggers]
+crons = ["*/5 * * * *"]

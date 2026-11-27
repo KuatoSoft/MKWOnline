@@ -1,0 +1,217 @@
+<Window x:Class="MkwOnline.App.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:views="clr-namespace:MkwOnline.App.Views"
+        xmlns:ui="clr-namespace:MkwOnline.App.Theme"
+        Title="MKW Online"
+        Icon="pack://application:,,,/MKWOnline;component/Theme/AppIcon.ico"
+        Width="1280" Height="800" MinWidth="672" MinHeight="420"
+        WindowStartupLocation="CenterScreen"
+        Background="{DynamicResource Surface}"
+        Foreground="{DynamicResource Fg}"
+        FontFamily="{StaticResource Font}"
+        TextOptions.TextFormattingMode="Ideal"
+        UseLayoutRounding="True"
+        Loaded="Window_Loaded" Closing="Window_Closing" Closed="Window_Closed" StateChanged="Window_StateChanged" SizeChanged="Window_SizeChanged">
+    <!-- Barre de titre personnalisée, comme la maquette -->
+    <WindowChrome.WindowChrome>
+        <WindowChrome CaptionHeight="40" ResizeBorderThickness="6" GlassFrameThickness="0,0,0,1" CornerRadius="0" UseAeroCaptionButtons="False" />
+    </WindowChrome.WindowChrome>
+
+    <!-- Coquille : barre de titre, menu, écrans (dans Views/), barre d'état, message bref.
+         Tout est dessiné pour 1280 x 800 (16:10) et grossit d'un bloc avec la fenêtre (WindowZoom). -->
+    <Border x:Name="Root">
+        <Viewbox x:Name="Zoom" Stretch="Uniform">
+        <Grid x:Name="Canvas" Width="1280" Height="800" Background="{DynamicResource Surface}">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="40" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <!-- ===== Barre de titre ===== -->
+            <Border Grid.Row="0" BorderThickness="0,0,0,1" BorderBrush="{DynamicResource Line}" Background="{DynamicResource Surface}">
+                <DockPanel>
+                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                        <Button Style="{StaticResource CaptionBtn}" WindowChrome.IsHitTestVisibleInChrome="True" Click="Minimize_Click" ToolTip="{DynamicResource S.Main.01}">
+                            <ui:Icon Data="{StaticResource Ic.Minimize}" Size="13" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                        </Button>
+                        <Button Style="{StaticResource CaptionBtn}" WindowChrome.IsHitTestVisibleInChrome="True" Click="Maximize_Click" ToolTip="{DynamicResource S.Main.02}">
+                            <ui:Icon Data="{StaticResource Ic.Maximize}" Size="13" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                        </Button>
+                        <Button Style="{StaticResource CaptionCloseBtn}" WindowChrome.IsHitTestVisibleInChrome="True" Click="Close_Click" ToolTip="{DynamicResource S.Main.03}">
+                            <ui:Icon Data="{StaticResource Ic.Close}" Size="13" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                        </Button>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="14,0,0,0" VerticalAlignment="Center">
+                        <!-- Logo de l'outil : la même spirale que l'icône de l'exe (Theme/AppLogo.xaml) -->
+                        <Image Source="{StaticResource AppLogo}" Width="24" Height="24" RenderOptions.BitmapScalingMode="HighQuality" />
+
+                        <TextBlock Text="MKW Online" FontSize="13" FontWeight="SemiBold" Margin="10,0,0,0" VerticalAlignment="Center" />
+                    </StackPanel>
+                </DockPanel>
+            </Border>
+
+            <!-- ===== Menu + écran ===== -->
+            <Grid Grid.Row="1">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="200" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <Border Grid.Column="0" Background="{DynamicResource Surface2}" BorderThickness="0,0,1,0" BorderBrush="{DynamicResource Line}" Padding="8,12">
+                    <DockPanel>
+                    <!-- Profil Discord, en bas du menu : photo, pseudo, état. Un clic ouvre Réglages. -->
+                    <Button x:Name="ProfileButton" DockPanel.Dock="Bottom" Style="{x:Null}" Foreground="{DynamicResource Fg}" Click="Profile_Click" Cursor="Hand" FocusVisualStyle="{x:Null}" ToolTip="{DynamicResource S.Main.04}">
+                        <Button.Template>
+                            <ControlTemplate TargetType="Button">
+                                <Border x:Name="Bd" CornerRadius="10" Padding="8" Background="Transparent">
+                                    <ContentPresenter />
+                                </Border>
+                                <ControlTemplate.Triggers>
+                                    <Trigger Property="IsMouseOver" Value="True">
+                                        <Setter TargetName="Bd" Property="Background" Value="{DynamicResource Line}" />
+                                    </Trigger>
+                                </ControlTemplate.Triggers>
+                            </ControlTemplate>
+                        </Button.Template>
+                        <StackPanel Orientation="Horizontal">
+                            <Grid Width="32" Height="32">
+                                <Ellipse x:Name="ProfileCircle" Fill="#5865F2" />
+                                <TextBlock x:Name="ProfileInitial" Foreground="White" FontWeight="Bold" FontSize="13" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                <ui:Icon x:Name="ProfileLogo" Data="{StaticResource Ic.Discord}" Size="17" Foreground="White" HorizontalAlignment="Center" />
+                                <Ellipse x:Name="ProfilePhoto" Visibility="Collapsed" />
+                            </Grid>
+                            <StackPanel Margin="10,0,0,0" VerticalAlignment="Center" MaxWidth="130">
+                                <TextBlock x:Name="ProfileName" FontSize="13.5" FontWeight="Bold" Foreground="{DynamicResource Fg}" TextTrimming="CharacterEllipsis" />
+                                <StackPanel Orientation="Horizontal" Margin="0,1,0,0">
+                                    <Ellipse x:Name="ProfileLed" Width="7" Height="7" VerticalAlignment="Center" Margin="0,0,5,0" />
+                                    <TextBlock x:Name="ProfileState" FontSize="11.5" Foreground="{DynamicResource Fg3}" TextTrimming="CharacterEllipsis" />
+                                </StackPanel>
+                            </StackPanel>
+                        </StackPanel>
+                    </Button>
+                    <ListBox x:Name="NavList" SelectionChanged="NavList_SelectionChanged" Background="Transparent" BorderThickness="0"
+                             ItemContainerStyle="{StaticResource NavItem}" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                        <ListBoxItem Tag="join">
+                            <StackPanel Orientation="Horizontal">
+                                <ui:Icon Data="{StaticResource Ic.Pad}" Foreground="{Binding (ui:Ui.IconBrush), RelativeSource={RelativeSource AncestorType=ListBoxItem}}" />
+                                <TextBlock Text="{DynamicResource S.Main.05}" Margin="9,0,0,0" VerticalAlignment="Center" />
+                            </StackPanel>
+                        </ListBoxItem>
+                        <ListBoxItem Tag="host">
+                            <StackPanel Orientation="Horizontal">
+                                <ui:Icon Data="{StaticResource Ic.Flag}" Foreground="{Binding (ui:Ui.IconBrush), RelativeSource={RelativeSource AncestorType=ListBoxItem}}" />
+                                <TextBlock Text="{DynamicResource S.Main.06}" Margin="9,0,0,0" VerticalAlignment="Center" />
+                                <!-- Pastille rouge : nombre de joueurs qui veulent rejoindre -->
+                                <Border x:Name="JoinBadge" Visibility="Collapsed" Background="{DynamicResource Bad}" CornerRadius="9" MinWidth="18" Height="18"
+                                        Padding="5,0" Margin="8,0,0,0" VerticalAlignment="Center" ToolTip="{DynamicResource S.Main.07}">
+                                    <TextBlock x:Name="JoinBadgeText" Foreground="White" FontSize="11" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                </Border>
+                            </StackPanel>
+                        </ListBoxItem>
+                        <ListBoxItem Tag="settings">
+                            <StackPanel Orientation="Horizontal">
+                                <ui:Icon Data="{StaticResource Ic.Sliders}" Foreground="{Binding (ui:Ui.IconBrush), RelativeSource={RelativeSource AncestorType=ListBoxItem}}" />
+                                <TextBlock Text="{DynamicResource S.Main.08}" Margin="9,0,0,0" VerticalAlignment="Center" />
+                            </StackPanel>
+                        </ListBoxItem>
+                    </ListBox>
+                    </DockPanel>
+                </Border>
+
+                <Grid Grid.Column="1" Background="{DynamicResource Surface}">
+                    <views:JoinView x:Name="JoinView" />
+                    <views:HostView x:Name="HostView" Visibility="Collapsed" />
+                    <views:SettingsView x:Name="SettingsView" Visibility="Collapsed" />
+
+                    <!-- Message bref, en bas au centre (comme les toasts de la maquette) -->
+                    <Border x:Name="Toast" Visibility="Collapsed" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="20,0,20,20"
+                            CornerRadius="10" Padding="16,10" Background="{DynamicResource Fg}" MaxWidth="640">
+                        <Border.Effect>
+                            <DropShadowEffect BlurRadius="24" ShadowDepth="8" Direction="270" Opacity="0.25" />
+                        </Border.Effect>
+                        <TextBlock x:Name="ToastText" FontSize="13.5" FontWeight="SemiBold" TextWrapping="Wrap" Foreground="{DynamicResource Bg}" />
+                    </Border>
+                </Grid>
+            </Grid>
+
+            <!-- ===== Barre d'état (.wstat) ===== -->
+            <Border Grid.Row="2" Background="{DynamicResource Surface2}" BorderThickness="0,1,0,0" BorderBrush="{DynamicResource Line}" Padding="16,8">
+                <DockPanel>
+                    <TextBlock x:Name="VersionText" DockPanel.Dock="Right" Style="{StaticResource Muted}" FontSize="12" VerticalAlignment="Center" />
+                    <!-- Mise à jour : téléchargement en cours, puis « Nouvelle version prête » et le bouton pour redémarrer -->
+                    <StackPanel x:Name="UpdateBox" DockPanel.Dock="Right" Orientation="Horizontal" Margin="0,0,14,0" Visibility="Collapsed">
+                        <Border Style="{StaticResource Pill}" Tag="Accent" Height="22" CornerRadius="11" Padding="9,0">
+                            <TextBlock x:Name="UpdateText" FontSize="12" VerticalAlignment="Center" />
+                        </Border>
+                        <Button x:Name="UpdateButton" Height="24" Padding="10,0" Margin="8,0,0,0" FontSize="12" Visibility="Collapsed"
+                                Style="{StaticResource BtnPrimary}" Click="UpdateRestart_Click" Content="{DynamicResource S.Update.Restart}" />
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" TextElement.FontSize="12" TextElement.Foreground="{DynamicResource Fg2}">
+                        <StackPanel x:Name="ZtStatus" Orientation="Horizontal" Background="Transparent">
+                            <Ellipse x:Name="ZtLed" Width="8" Height="8" VerticalAlignment="Center" />
+                            <TextBlock x:Name="ZtText" Text="ZeroTier" Margin="6,0,16,0" VerticalAlignment="Center" />
+                        </StackPanel>
+                        <StackPanel x:Name="GameStatus" Orientation="Horizontal" Background="Transparent">
+                            <Ellipse x:Name="GameLed" Width="8" Height="8" VerticalAlignment="Center" />
+                            <TextBlock x:Name="GameText" Text="{DynamicResource S.Main.09}" Margin="6,0,16,0" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </StackPanel>
+                </DockPanel>
+            </Border>
+
+            <!-- ===== Assistant du premier lancement (sous la barre de titre) ===== -->
+            <views:WelcomeView x:Name="Welcome" Grid.Row="1" Grid.RowSpan="2" Visibility="Collapsed" />
+
+            <!-- ===== Côté joueur : la partie est terminée ou supprimée ===== -->
+            <Grid x:Name="LostOverlay" Grid.RowSpan="3" Visibility="Collapsed" Background="{DynamicResource Veil}">
+                <Border Width="420" Background="{DynamicResource Surface}" BorderBrush="{DynamicResource Line2}" BorderThickness="1" CornerRadius="16" Padding="26"
+                        HorizontalAlignment="Center" VerticalAlignment="Center">
+                    <Border.Effect>
+                        <DropShadowEffect BlurRadius="32" ShadowDepth="12" Direction="270" Opacity="0.25" />
+                    </Border.Effect>
+                    <StackPanel>
+                        <Border x:Name="LostIconBg" Width="64" Height="64" CornerRadius="20" HorizontalAlignment="Center" Background="{DynamicResource WarnSoft}">
+                            <ui:Icon x:Name="LostIcon" Data="{StaticResource Ic.Stop}" Size="30" Foreground="{DynamicResource Warn}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <TextBlock x:Name="LostTitle" FontSize="19" FontWeight="Bold" HorizontalAlignment="Center" TextAlignment="Center" TextWrapping="Wrap" Margin="0,14,0,0" />
+                        <TextBlock x:Name="LostText" Style="{StaticResource Sub}" FontSize="14" TextAlignment="Center" TextWrapping="Wrap" Margin="0,8,0,0" />
+                        <Button Style="{StaticResource BtnPrimary}" Height="44" HorizontalAlignment="Stretch" Margin="0,22,0,0" Click="LostLeave_Click">
+                            <TextBlock x:Name="LostLeaveText" Text="{DynamicResource S.Main.10}" />
+                        </Button>
+                        <Button x:Name="LostWait" Height="40" HorizontalAlignment="Stretch" Margin="0,8,0,0" Click="LostWait_Click"
+                                Content="{DynamicResource S.Main.11}" />
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <!-- ===== « Tu es encore connecté » : à la fermeture, ou au démarrage ===== -->
+            <Grid x:Name="GuardOverlay" Grid.RowSpan="3" Visibility="Collapsed" Background="{DynamicResource Veil}">
+                <Border Width="440" Background="{DynamicResource Surface}" BorderBrush="{DynamicResource Line2}" BorderThickness="1" CornerRadius="16" Padding="22"
+                        HorizontalAlignment="Center" VerticalAlignment="Center">
+                    <Border.Effect>
+                        <DropShadowEffect BlurRadius="32" ShadowDepth="12" Direction="270" Opacity="0.25" />
+                    </Border.Effect>
+                    <StackPanel>
+                        <TextBlock x:Name="GuardTitle" FontSize="18" FontWeight="Bold" TextWrapping="Wrap" />
+                        <TextBlock x:Name="GuardText" Style="{StaticResource Sub}" Margin="0,8,0,0" TextWrapping="Wrap" />
+                        <Button Style="{StaticResource BtnPrimary}" Height="44" HorizontalAlignment="Stretch" Margin="0,20,0,0" Click="GuardCut_Click">
+                            <StackPanel Orientation="Horizontal">
+                                <ui:Icon Data="{StaticResource Ic.Stop}" Foreground="{DynamicResource AccentFg}" />
+                                <TextBlock Text="{DynamicResource S.Main.12}" Margin="8,0,0,0" VerticalAlignment="Center" />
+                            </StackPanel>
+                        </Button>
+                        <Button Height="40" HorizontalAlignment="Stretch" Margin="0,8,0,0" Click="GuardKeep_Click">
+                            <TextBlock x:Name="GuardKeepText" Text="{DynamicResource S.Main.13}" VerticalAlignment="Center" />
+                        </Button>
+                        <TextBlock x:Name="GuardKeepHint" Style="{StaticResource Muted}" FontSize="12" Margin="0,6,0,0" TextWrapping="Wrap"
+                                   Text="{DynamicResource S.Main.14}" />
+                        <Button x:Name="GuardCancel" Style="{StaticResource BtnSm}" HorizontalAlignment="Center" Margin="0,12,0,0" Content="{DynamicResource S.Main.15}" Click="GuardCancel_Click" />
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </Grid>
+        </Viewbox>
+    </Border>
+</Window>

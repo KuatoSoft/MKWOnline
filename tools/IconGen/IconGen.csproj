@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Fabrique l'icône de l'outil (spirale « connexion ») en vectoriel, puis le .ico multi-tailles.
+       Lancer depuis MKWOnline : dotnet run, option project, sur tools\IconGen (voir Program.cs).
+       Sorties : src\MkwOnline.App\Theme\AppIcon.ico et tools\IconGen\out\ (SVG + PNG d'aperçu). -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+</Project>

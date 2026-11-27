@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/MkwOnline.App/MkwOnline.App.csproj" />
+    <Project Path="src/MkwOnline.Core/MkwOnline.Core.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/MkwOnline.Core.Tests/MkwOnline.Core.Tests.csproj" />
+  </Folder>
+</Solution>

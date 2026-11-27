@@ -1,0 +1,14 @@
+﻿<!-- Généré par tools\IconGen (ne pas modifier à la main) : le logo de l'outil, même dessin que AppIcon.ico. -->
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <DrawingImage x:Key="AppLogo">
+        <DrawingImage.Drawing>
+            <DrawingGroup>
+                <GeometryDrawing Brush="Transparent" Geometry="M0,0 H256 V256 H0 Z" />
+                <GeometryDrawing Geometry="M62,6 H194 A56,56 0 0 1 250,62 V194 A56,56 0 0 1 194,250 H62 A56,56 0 0 1 6,194 V62 A56,56 0 0 1 62,6 Z">
+                    <GeometryDrawing.Brush><LinearGradientBrush StartPoint="0,0" EndPoint="1,1"><GradientStop Offset="0" Color="#FF5AA4FF" /><GradientStop Offset="1" Color="#FF074CD9" /></LinearGradientBrush></GeometryDrawing.Brush>
+                </GeometryDrawing>
+                <GeometryDrawing Geometry="M128,120 L140.85,120.58 146.76,138.83 128,156.5 97.4,145.67 91.48,106.92 128,79 176.35,100.08 182.27,159.33 128,197.5 61.89,166.17 55.98,86.42 128,38"><GeometryDrawing.Pen><Pen Brush="#FFFFFFFF" Thickness="17" StartLineCap="Round" EndLineCap="Round" LineJoin="Round" /></GeometryDrawing.Pen></GeometryDrawing>
+            </DrawingGroup>
+        </DrawingImage.Drawing>
+    </DrawingImage>
+</ResourceDictionary>

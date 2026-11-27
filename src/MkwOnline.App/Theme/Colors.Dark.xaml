@@ -1,0 +1,31 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!-- Couleurs reprises à l'identique de la maquette (variables CSS de la page). -->
+    <SolidColorBrush x:Key="Bg" Color="#0D0F12" />
+    <SolidColorBrush x:Key="Surface" Color="#15181C" />
+    <SolidColorBrush x:Key="Surface2" Color="#1B1F24" />
+    <SolidColorBrush x:Key="Line" Color="#272C33" />
+    <SolidColorBrush x:Key="Line2" Color="#343A42" />
+    <SolidColorBrush x:Key="Fg" Color="#EEF0F3" />
+    <SolidColorBrush x:Key="Fg2" Color="#A4ABB5" />
+    <SolidColorBrush x:Key="Fg3" Color="#747C87" />
+    <SolidColorBrush x:Key="Accent" Color="#3D8BFF" />
+    <SolidColorBrush x:Key="AccentHover" Color="#5A9DFF" />
+    <SolidColorBrush x:Key="AccentSoft" Color="#132540" />
+    <SolidColorBrush x:Key="Ok" Color="#3BCF7B" />
+    <SolidColorBrush x:Key="OkSoft" Color="#10271A" />
+    <SolidColorBrush x:Key="Warn" Color="#F0A63A" />
+    <SolidColorBrush x:Key="WarnSoft" Color="#2C2111" />
+    <SolidColorBrush x:Key="Bad" Color="#FF6C60" />
+    <SolidColorBrush x:Key="BadSoft" Color="#321715" />
+    <SolidColorBrush x:Key="Veil" Color="#990A0E14" />
+    <SolidColorBrush x:Key="Shadow" Color="#73000000" />
+    <SolidColorBrush x:Key="Av1" Color="#3B6CF6" />
+    <SolidColorBrush x:Key="Av2" Color="#14A37F" />
+    <SolidColorBrush x:Key="Av3" Color="#E0663A" />
+    <SolidColorBrush x:Key="Av4" Color="#8B5CF6" />
+    <SolidColorBrush x:Key="Av5" Color="#D9477A" />
+    <SolidColorBrush x:Key="Av6" Color="#C99400" />
+    <SolidColorBrush x:Key="AccentFg" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="CloseHover" Color="#E81123" />
+</ResourceDictionary>
