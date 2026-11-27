@@ -184,6 +184,10 @@ public sealed class AppServices : IDisposable
                     if (m.Authorized) await NoticeAsync(networkId, m.NodeId, "ended");
                     await central.DeleteMemberAsync(networkId, m.NodeId);
                 }));
+                // « Sans protection » ne sert qu'au dépannage : la partie terminée repart toujours protégée.
+                progress?.Report("Protection remise…");
+                try { await central.SetGameOnlyAsync(networkId, true); }
+                catch (ZeroTierException e) { Journal.Write($"Protection non remise à la fin de {networkId} : {e.Message}"); }
             }
         }
         finally

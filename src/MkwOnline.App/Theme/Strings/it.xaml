@@ -118,10 +118,10 @@
     <sys:String x:Key="S.Shield.On.When" xml:space="preserve">Da tenere sempre attiva: non rallenta il gioco.</sys:String>
     <sys:String x:Key="S.Shield.Off.Title" xml:space="preserve">Senza protezione (risoluzione problemi)</sys:String>
     <sys:String x:Key="S.Shield.Off.Text" xml:space="preserve">Tutto passa tra i PC della partita, come in una rete di casa. Solo i giocatori che hai accettato vi hanno accesso, e il firewall di Windows resta attivo su ogni PC.</sys:String>
-    <sys:String x:Key="S.Shield.Off.When" xml:space="preserve">Solo se il gioco non funziona con la protezione (i giocatori sono connessi ma non si vedono nel gioco). Riattivala dopo la prova.</sys:String>
+    <sys:String x:Key="S.Shield.Off.When" xml:space="preserve">Solo se il gioco non funziona con la protezione (i giocatori sono connessi ma non si vedono nel gioco). Si riattiva da sola quando termini la partita.</sys:String>
     <sys:String x:Key="S.Shield.IsOff.Title" xml:space="preserve">Protezione disattivata</sys:String>
     <sys:String x:Key="S.Shield.IsOff.Text" xml:space="preserve">Tutto passa tra i PC della partita. Solo i giocatori che hai accettato vi hanno accesso, e il firewall di Windows resta attivo.</sys:String>
-    <sys:String x:Key="S.Shield.IsOff.When" xml:space="preserve">Se ora il gioco funziona, riattiva comunque la protezione a fine partita e segnalalo: verrà corretta.</sys:String>
+    <sys:String x:Key="S.Shield.IsOff.When" xml:space="preserve">Si riattiva da sola quando termini la partita. Se il gioco funziona senza ma non con la protezione, segnalalo: verrà corretta.</sys:String>
     <sys:String x:Key="S.Shield.Posted.On" xml:space="preserve">Protezione attiva: tra i giocatori passa solo il gioco.</sys:String>
-    <sys:String x:Key="S.Shield.Posted.Off" xml:space="preserve">Protezione disattivata: tra i giocatori accettati passa tutto. Riattivala dopo la prova.</sys:String>
+    <sys:String x:Key="S.Shield.Posted.Off" xml:space="preserve">Protezione disattivata: tra i giocatori accettati passa tutto. Si riattiva da sola quando termini la partita.</sys:String>
 </ResourceDictionary>

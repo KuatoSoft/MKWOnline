@@ -118,10 +118,10 @@
     <sys:String x:Key="S.Shield.On.When" xml:space="preserve">Keep it on all the time: it doesn&apos;t slow the game down.</sys:String>
     <sys:String x:Key="S.Shield.Off.Title" xml:space="preserve">No protection (troubleshooting)</sys:String>
     <sys:String x:Key="S.Shield.Off.Text" xml:space="preserve">Everything gets through between the PCs in the game, like on a home network. Only the players you accepted have access, and Windows Firewall stays on for each PC.</sys:String>
-    <sys:String x:Key="S.Shield.Off.When" xml:space="preserve">Only if the game doesn&apos;t work with protection on (players are connected but can&apos;t see each other in the game). Turn it back on after testing.</sys:String>
+    <sys:String x:Key="S.Shield.Off.When" xml:space="preserve">Only if the game doesn&apos;t work with protection on (players are connected but can&apos;t see each other in the game). It comes back on by itself when you end the game.</sys:String>
     <sys:String x:Key="S.Shield.IsOff.Title" xml:space="preserve">Protection is off</sys:String>
     <sys:String x:Key="S.Shield.IsOff.Text" xml:space="preserve">Everything gets through between the PCs in the game. Only the players you accepted have access, and Windows Firewall stays on.</sys:String>
-    <sys:String x:Key="S.Shield.IsOff.When" xml:space="preserve">If the game works now, still turn protection back on after the game, and report it so it can be fixed.</sys:String>
+    <sys:String x:Key="S.Shield.IsOff.When" xml:space="preserve">It comes back on by itself when you end the game. If the game works without it but not with it, report it so it can be fixed.</sys:String>
     <sys:String x:Key="S.Shield.Posted.On" xml:space="preserve">Protection on: only the game gets through between players.</sys:String>
-    <sys:String x:Key="S.Shield.Posted.Off" xml:space="preserve">Protection off: everything gets through between accepted players. Turn it back on after testing.</sys:String>
+    <sys:String x:Key="S.Shield.Posted.Off" xml:space="preserve">Protection off: everything gets through between accepted players. It comes back on by itself when you end the game.</sys:String>
 </ResourceDictionary>

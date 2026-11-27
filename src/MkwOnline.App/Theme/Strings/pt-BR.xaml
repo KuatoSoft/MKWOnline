@@ -118,10 +118,10 @@
     <sys:String x:Key="S.Shield.On.When" xml:space="preserve">Deixe sempre ativada: ela não deixa o jogo mais lento.</sys:String>
     <sys:String x:Key="S.Shield.Off.Title" xml:space="preserve">Sem proteção (solução de problemas)</sys:String>
     <sys:String x:Key="S.Shield.Off.Text" xml:space="preserve">Tudo passa entre os PCs da partida, como na rede de casa. Só os jogadores que você aceitou têm acesso, e o firewall do Windows continua ativo em cada PC.</sys:String>
-    <sys:String x:Key="S.Shield.Off.When" xml:space="preserve">Só se o jogo não funcionar com a proteção (os jogadores estão conectados mas não se veem no jogo). Ative de novo depois do teste.</sys:String>
+    <sys:String x:Key="S.Shield.Off.When" xml:space="preserve">Só se o jogo não funcionar com a proteção (os jogadores estão conectados mas não se veem no jogo). Ela volta sozinha quando você encerra a partida.</sys:String>
     <sys:String x:Key="S.Shield.IsOff.Title" xml:space="preserve">Proteção desativada</sys:String>
     <sys:String x:Key="S.Shield.IsOff.Text" xml:space="preserve">Tudo passa entre os PCs da partida. Só os jogadores que você aceitou têm acesso, e o firewall do Windows continua ativo.</sys:String>
-    <sys:String x:Key="S.Shield.IsOff.When" xml:space="preserve">Se agora o jogo funcionar, ative a proteção de novo no fim da partida e avise: ela será corrigida.</sys:String>
+    <sys:String x:Key="S.Shield.IsOff.When" xml:space="preserve">Ela volta sozinha quando você encerra a partida. Se o jogo funcionar sem ela mas não com ela, avise: ela será corrigida.</sys:String>
     <sys:String x:Key="S.Shield.Posted.On" xml:space="preserve">Proteção ativada: entre os jogadores, só o jogo passa.</sys:String>
-    <sys:String x:Key="S.Shield.Posted.Off" xml:space="preserve">Proteção desativada: tudo passa entre os jogadores aceitos. Ative de novo depois do teste.</sys:String>
+    <sys:String x:Key="S.Shield.Posted.Off" xml:space="preserve">Proteção desativada: tudo passa entre os jogadores aceitos. Ela volta sozinha quando você encerra a partida.</sys:String>
 </ResourceDictionary>

@@ -70,12 +70,14 @@
                                     <TextBlock Text="Lancer le jeu" Margin="8,0,0,0" VerticalAlignment="Center" />
                                 </StackPanel>
                             </Button>
-                            <!-- Protection : deux boutons carrés, à gauche de « Lancer le jeu » (l'explication est dans la bulle d'aide) -->
+                            <!-- Protection : deux boutons carrés, à gauche de « Lancer le jeu ». Bulles d'aide ouvertes vers la gauche (près du bord droit), 30 s pour les lire -->
                             <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Margin="0,0,10,0" VerticalAlignment="Top">
-                                <RadioButton x:Name="ShieldOn" Style="{StaticResource SegSquare}" GroupName="Shield" Click="Shield_Click">
+                                <RadioButton x:Name="ShieldOn" Style="{StaticResource SegSquare}" GroupName="Shield" Click="Shield_Click"
+                                             ToolTipService.Placement="Left" ToolTipService.ShowDuration="30000">
                                     <ui:Icon Data="{StaticResource Ic.Shield}" Size="18" />
                                 </RadioButton>
-                                <RadioButton x:Name="ShieldOff" Style="{StaticResource SegSquare}" GroupName="Shield" Margin="6,0,0,0" Click="Shield_Click">
+                                <RadioButton x:Name="ShieldOff" Style="{StaticResource SegSquare}" GroupName="Shield" Margin="6,0,0,0" Click="Shield_Click"
+                                             ToolTipService.Placement="Left" ToolTipService.ShowDuration="30000">
                                     <ui:Icon Data="{StaticResource Ic.ShieldOff}" Size="18" />
                                 </RadioButton>
                             </StackPanel>

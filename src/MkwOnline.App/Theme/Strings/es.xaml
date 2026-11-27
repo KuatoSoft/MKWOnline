@@ -118,10 +118,10 @@
     <sys:String x:Key="S.Shield.On.When" xml:space="preserve">Mantenla siempre: no ralentiza el juego.</sys:String>
     <sys:String x:Key="S.Shield.Off.Title" xml:space="preserve">Sin protección (solución de problemas)</sys:String>
     <sys:String x:Key="S.Shield.Off.Text" xml:space="preserve">Todo pasa entre los PC de la partida, como en la red de casa. Solo tienen acceso los jugadores que aceptaste, y el firewall de Windows sigue activo en cada PC.</sys:String>
-    <sys:String x:Key="S.Shield.Off.When" xml:space="preserve">Solo si el juego no funciona con la protección (los jugadores están conectados pero no se ven en el juego). Vuelve a activarla después de la prueba.</sys:String>
+    <sys:String x:Key="S.Shield.Off.When" xml:space="preserve">Solo si el juego no funciona con la protección (los jugadores están conectados pero no se ven en el juego). Se reactiva sola cuando terminas la partida.</sys:String>
     <sys:String x:Key="S.Shield.IsOff.Title" xml:space="preserve">Protección desactivada</sys:String>
     <sys:String x:Key="S.Shield.IsOff.Text" xml:space="preserve">Todo pasa entre los PC de la partida. Solo tienen acceso los jugadores que aceptaste, y el firewall de Windows sigue activo.</sys:String>
-    <sys:String x:Key="S.Shield.IsOff.When" xml:space="preserve">Si ahora el juego funciona, vuelve a activar la protección al terminar la partida e infórmalo: se corregirá.</sys:String>
+    <sys:String x:Key="S.Shield.IsOff.When" xml:space="preserve">Se reactiva sola cuando terminas la partida. Si el juego funciona sin ella pero no con ella, infórmalo: se corregirá.</sys:String>
     <sys:String x:Key="S.Shield.Posted.On" xml:space="preserve">Protección activada: entre los jugadores solo pasa el juego.</sys:String>
-    <sys:String x:Key="S.Shield.Posted.Off" xml:space="preserve">Protección desactivada: entre los jugadores aceptados pasa todo. Vuelve a activarla después de la prueba.</sys:String>
+    <sys:String x:Key="S.Shield.Posted.Off" xml:space="preserve">Protección desactivada: entre los jugadores aceptados pasa todo. Se reactiva sola cuando terminas la partida.</sys:String>
 </ResourceDictionary>

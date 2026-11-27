@@ -118,10 +118,10 @@
     <sys:String x:Key="S.Shield.On.When" xml:space="preserve">Immer eingeschaltet lassen: Das Spiel wird dadurch nicht langsamer.</sys:String>
     <sys:String x:Key="S.Shield.Off.Title" xml:space="preserve">Ohne Schutz (Fehlersuche)</sys:String>
     <sys:String x:Key="S.Shield.Off.Text" xml:space="preserve">Alles geht zwischen den PCs der Partie durch, wie in einem Heimnetz. Nur die Spieler, die du angenommen hast, haben Zugang, und die Windows-Firewall bleibt auf jedem PC aktiv.</sys:String>
-    <sys:String x:Key="S.Shield.Off.When" xml:space="preserve">Nur wenn das Spiel mit Schutz nicht funktioniert (die Spieler sind verbunden, sehen sich aber im Spiel nicht). Danach wieder einschalten.</sys:String>
+    <sys:String x:Key="S.Shield.Off.When" xml:space="preserve">Nur wenn das Spiel mit Schutz nicht funktioniert (die Spieler sind verbunden, sehen sich aber im Spiel nicht). Er schaltet sich von selbst wieder ein, wenn du die Partie beendest.</sys:String>
     <sys:String x:Key="S.Shield.IsOff.Title" xml:space="preserve">Schutz ist aus</sys:String>
     <sys:String x:Key="S.Shield.IsOff.Text" xml:space="preserve">Alles geht zwischen den PCs der Partie durch. Nur die Spieler, die du angenommen hast, haben Zugang, und die Windows-Firewall bleibt aktiv.</sys:String>
-    <sys:String x:Key="S.Shield.IsOff.When" xml:space="preserve">Wenn das Spiel jetzt funktioniert, schalte den Schutz nach der Partie trotzdem wieder ein und melde es, damit er korrigiert wird.</sys:String>
+    <sys:String x:Key="S.Shield.IsOff.When" xml:space="preserve">Er schaltet sich von selbst wieder ein, wenn du die Partie beendest. Wenn das Spiel ohne Schutz funktioniert, aber nicht mit, melde es, damit er korrigiert wird.</sys:String>
     <sys:String x:Key="S.Shield.Posted.On" xml:space="preserve">Schutz aktiv: Zwischen den Spielern geht nur das Spiel durch.</sys:String>
-    <sys:String x:Key="S.Shield.Posted.Off" xml:space="preserve">Schutz aus: Zwischen den angenommenen Spielern geht alles durch. Nach dem Test wieder einschalten.</sys:String>
+    <sys:String x:Key="S.Shield.Posted.Off" xml:space="preserve">Schutz aus: Zwischen den angenommenen Spielern geht alles durch. Er schaltet sich wieder ein, wenn du die Partie beendest.</sys:String>
 </ResourceDictionary>
