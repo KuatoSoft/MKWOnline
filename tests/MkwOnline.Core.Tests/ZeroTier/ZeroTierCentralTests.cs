@@ -74,6 +74,21 @@ public class ZeroTierCentralTests
     }
 
     [Fact]
+    public async Task A_new_party_never_starts_open_even_if_zerotier_ignores_the_rules_at_creation()
+    {
+        // ZeroTier répond à la création avec ses règles par défaut (vu en vrai le 27/11/2026) :
+        // l'outil doit reposer la protection tout de suite.
+        var fake = new FakeHandler(HttpStatusCode.OK, """{"id":"8056c2e21c3f9a71","rulesSource":"# default rule set\naccept;","config":{"name":"Soirée"}}""");
+        using var central = new ZeroTierCentral("cle", fake);
+        await central.CreateNetworkAsync("Soirée", "Mode : 150cc", 4);
+
+        Assert.Equal(2, fake.Requests.Count);
+        Assert.Equal(HttpMethod.Post, fake.Requests[1].Method);
+        Assert.EndsWith("network/8056c2e21c3f9a71", fake.Requests[1].Uri.AbsolutePath);
+        Assert.Contains("MKWOnline:game-only", fake.Requests[1].Body);
+    }
+
+    [Fact]
     public async Task A_server_error_shows_zerotier_explanation()
     {
         var body = """{"type":"internal","message":"error processing post request: 5,8,Missing argument(s) to match"}""";

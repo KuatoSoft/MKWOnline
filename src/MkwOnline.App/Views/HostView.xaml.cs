@@ -454,11 +454,18 @@ public partial class HostView : UserControl, IPage
     /// <summary>Ce PC est-il connecté à la partie choisie ? Non = partie terminée, à reprendre.</summary>
     private bool _joined;
 
+    private (bool GameOnly, string Lang)? _shieldTipState;
+
     private void ShowShield(CentralNetwork net)
     {
         ShieldOn.IsChecked = net.GameOnly;
         ShieldOff.IsChecked = !net.GameOnly;
         // Bulles d'aide : ce que fait le bouton, et surtout QUAND l'utiliser (protection = toujours ; sans = dépannage).
+        // Refaites seulement si l'état ou la langue change : l'écran se rafraîchit toutes les 4 s, et une bulle
+        // remplacée se ferme aussitôt (elle n'aurait jamais le temps de s'afficher).
+        var tipState = (net.GameOnly, Lang.Current);
+        if (_shieldTipState == tipState) return;
+        _shieldTipState = tipState;
         ShieldOn.ToolTip = ShieldTip(net.GameOnly ? "Shield.On.Title" : "Shield.Enable.Title", "Shield.On.Text", "Shield.On.When");
         ShieldOff.ToolTip = net.GameOnly
             ? ShieldTip("Shield.Off.Title", "Shield.Off.Text", "Shield.Off.When")

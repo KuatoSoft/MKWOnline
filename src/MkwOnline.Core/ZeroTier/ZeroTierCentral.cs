@@ -52,9 +52,16 @@ public sealed class ZeroTierCentral : IDisposable
     public async Task<IReadOnlyList<CentralNetwork>> ListNetworksAsync(CancellationToken ct = default)
     {
         using var doc = JsonDocument.Parse(await SendAsync(HttpMethod.Get, "network", null, ct));
-        return doc.RootElement.ValueKind == JsonValueKind.Array
-            ? doc.RootElement.EnumerateArray().Select(ParseNetwork).Where(n => n is not null).Select(n => n!).ToList()
-            : [];
+        if (doc.RootElement.ValueKind != JsonValueKind.Array) return [];
+        var list = new List<CentralNetwork>();
+        foreach (var e in doc.RootElement.EnumerateArray())
+        {
+            if (ParseNetwork(e) is not { } net) continue;
+            // Liste sans les règles : on relit la partie seule, sinon une partie protégée s'afficherait « sans protection ».
+            if (!e.TryGetProperty("rulesSource", out _)) net = await GetNetworkAsync(net.Id, ct) ?? net;
+            list.Add(net);
+        }
+        return list;
     }
 
     public async Task<CentralNetwork> CreateNetworkAsync(string name, string description, int subnetOctet, CancellationToken ct = default)
@@ -79,7 +86,18 @@ public sealed class ZeroTierCentral : IDisposable
             },
         };
         using var doc = JsonDocument.Parse(await SendAsync(HttpMethod.Post, "network", body.ToJsonString(), ct));
-        return ParseNetwork(doc.RootElement) ?? throw new ZeroTierException("ZeroTier n'a pas renvoyé le réseau créé.");
+        var created = ParseNetwork(doc.RootElement) ?? throw new ZeroTierException("ZeroTier n'a pas renvoyé le réseau créé.");
+        if (created.GameOnly) return created;
+        // ZeroTier ne garde pas toujours les règles envoyées à la création : la protection est posée tout de suite après,
+        // pour qu'une partie ne démarre JAMAIS ouverte. Puis on relit ce que ZeroTier a vraiment enregistré.
+        return await ApplyRulesAsync(created.Id, true, ct) ?? created;
+    }
+
+    /// <summary>La partie, relue seule (avec ses règles).</summary>
+    public async Task<CentralNetwork?> GetNetworkAsync(string networkId, CancellationToken ct = default)
+    {
+        using var doc = JsonDocument.Parse(await SendAsync(HttpMethod.Get, $"network/{Checked(networkId)}", null, ct));
+        return ParseNetwork(doc.RootElement);
     }
 
     /// <summary>Repère nos règles dans une partie (première ligne de <see cref="GameOnlyRules"/>).</summary>
@@ -111,8 +129,20 @@ public sealed class ZeroTierCentral : IDisposable
         """;
 
     public Task SetGameOnlyAsync(string networkId, bool gameOnly, CancellationToken ct = default)
-        => SendAsync(HttpMethod.Post, $"network/{Checked(networkId)}",
-                     new JsonObject { ["rulesSource"] = gameOnly ? GameOnlyRules : OpenRules }.ToJsonString(), ct);
+        => ApplyRulesAsync(networkId, gameOnly, ct);
+
+    /// <summary>Pose les règles (protection ou ouvert), et renvoie la partie telle que ZeroTier l'a enregistrée.</summary>
+    private async Task<CentralNetwork?> ApplyRulesAsync(string networkId, bool gameOnly, CancellationToken ct)
+    {
+        var json = await SendAsync(HttpMethod.Post, $"network/{Checked(networkId)}",
+                                   new JsonObject { ["rulesSource"] = gameOnly ? GameOnlyRules : OpenRules }.ToJsonString(), ct);
+        try
+        {
+            using var doc = JsonDocument.Parse(json);
+            return ParseNetwork(doc.RootElement);
+        }
+        catch (JsonException) { return null; }
+    }
 
     /// <summary>Change le nom et la description (le mode) d'une partie, sans toucher aux joueurs ni à la connexion.</summary>
     public async Task<CentralNetwork> UpdateNetworkAsync(string networkId, string name, string description, CancellationToken ct = default)
