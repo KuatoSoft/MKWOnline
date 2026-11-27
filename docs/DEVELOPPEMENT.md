@@ -97,7 +97,7 @@ tools/
 
 ## Publier
 
-`publier.ps1` : tests, compilation, `..\Releases\MKW Online <version>\` + zip (à côté du dépôt), mise à jour de `..\dist\`. Avec `-Upload`, publication signée sur GitHub : voir [PUBLICATION.md](PUBLICATION.md).
+`publier.ps1` : tests, compilation, `..\Releases\MKW Online <version>\` + zip (à côté du dépôt), mise à jour de `..\Mon MKW Online\` (l'outil du PC du mainteneur). Avec `-Upload`, publication signée sur GitHub : voir [PUBLICATION.md](PUBLICATION.md).
 
 ## Où l'outil écrit
 

@@ -94,7 +94,7 @@ Si un secret a été commité ou poussé : **le révoquer immédiatement** (il r
 4. Le script :
    - lit la version publiée **sans jeton** et **vérifie sa signature**. Message « ALERTE » : **tout arrêter**, quelqu'un a peut-être touché aux releases ; vérifier le compte GitHub ;
    - demande le **jeton** (coller, Entrée ; rien ne s'affiche, c'est normal) et vérifie : fine-grained, dépôt public, code à jour, version libre ;
-   - lance les tests, compile, range `Releases\MKW Online X.Y.Z\` et son zip, met à jour `dist\` ;
+   - lance les tests, compile, range `Releases\MKW Online X.Y.Z\` et son zip, met à jour `Mon MKW Online\` (l'outil de ce PC) ;
    - **signe** la fiche de version : Windows demande le **mot de passe de la clé** ;
    - crée la release **en brouillon**, envoie le zip, la fiche et sa signature, publie d'un coup, puis **relit la version depuis l'extérieur sans jeton et revérifie la signature**.
 

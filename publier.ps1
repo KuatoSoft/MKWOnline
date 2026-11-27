@@ -11,7 +11,7 @@
 #        logs\      journal de l'outil : le dossier à envoyer en cas de bug (vide au départ)
 #        runtime\   fichiers techniques de WPF (sans eux, .NET les mettrait dans AppData\Local\Temp)
 #      + G:\LAN ONLINE TOOL\Releases\MKW Online <version>.zip, prêt à envoyer.
-# 4. Met à jour dist\ (l'outil de ce PC, raccourci du Bureau) en gardant ses data\ et logs\.
+# 4. Met à jour « Mon MKW Online\ » (l'outil de ce PC, raccourci du Bureau) en gardant ses data\ et logs\.
 #
 # Le numéro vient de <Version> dans src\MkwOnline.App\MkwOnline.App.csproj : à augmenter avant chaque publication.
 # Une release déjà publiée n'est jamais écrasée (option -Remplacer pour refaire la même version en local).
@@ -39,7 +39,7 @@ $name = "MKW Online $version"
 $releases = Join-Path $base "Releases"
 $release = Join-Path $releases $name
 $zip = "$release.zip"
-$dist = Join-Path $base "dist"
+$dist = Join-Path $base "Mon MKW Online"
 $staging = Join-Path $repo "obj\publication"
 $exeName = "MKW Online.exe"
 
@@ -123,7 +123,7 @@ try {
     }
 } finally { $archive.Dispose() }
 
-Write-Host "Outil de ce PC (dist)…"
+Write-Host "Outil de ce PC (Mon MKW Online)…"
 New-Item -ItemType Directory -Force $dist | Out-Null
 Copy-Item $exe (Join-Path $dist $exeName) -Force
 if (Test-Path (Join-Path $dist "runtime")) { Remove-Item (Join-Path $dist "runtime") -Recurse -Force }
