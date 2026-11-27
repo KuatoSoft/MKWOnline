@@ -1,0 +1,8 @@
+# Fins de ligne : normalisées dans git, celles de Windows dans les fichiers du projet (projet Windows).
+* text=auto eol=crlf
+# Binaires : jamais touchés
+*.ico binary
+*.png binary
+*.otf binary
+*.ttf binary
+*.zip binary

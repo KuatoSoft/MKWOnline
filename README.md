@@ -27,7 +27,7 @@
 
 Windows peut afficher « Windows a protégé votre PC » (SmartScreen), car l'exe n'a pas de certificat payant : **Informations complémentaires → Exécuter quand même**.
 
-En cas de bug, envoie le dossier `logs\` : il ne contient ni mot de passe, ni token.
+En cas de bug, envoie le dossier `logs\` **en privé** sur le serveur Discord du projet, jamais dans une issue publique : il ne contient ni mot de passe ni token, mais ton pseudo Discord et les identifiants de tes parties.
 
 ---
 
@@ -48,7 +48,7 @@ En cas de bug, envoie le dossier `logs\` : il ne contient ni mot de passe, ni to
 2. Unzip it anywhere (for example `C:\Games\MKW Online`), not in "Program Files".
 3. Run `MKW Online.exe`: the setup guide walks you through it.
 
-If something goes wrong, send the `logs\` folder: it contains no password and no token.
+If something goes wrong, send the `logs\` folder **privately** on the project's Discord server, never in a public issue: it contains no password or token, but it does contain your Discord name and game IDs.
 
 ---
 

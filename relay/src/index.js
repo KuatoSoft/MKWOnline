@@ -441,7 +441,12 @@ function parseMods(text) {
 
 /** Pseudo sans mise en forme Discord (gras, barré, liens…). */
 function md(text) {
-  return String(text ?? "").replace(/([\\*_~`|>\[\]()])/g, "\\$1");
+  return String(text ?? "")
+    .replace(/([\\*_~`|>\[\]()#<])/g, "\\$1")
+    // Jamais de lien cliquable dans une carte publiée par le serveur (hameçonnage) : Discord rend cliquables
+    // « https://… » et les invitations « discord.gg/… ». Un espace invisible casse le lien, le texte reste lisible.
+    .replace(/:\/\//g, ":​//")
+    .replace(/\b(discord(?:app)?)\.(gg|com\/invite|io|me|li)\b/gi, "$1​.$2");
 }
 
 // L'ID de message garde le salon et le format de la carte : « en:v2:123… » = salon anglais, nouveau format ;

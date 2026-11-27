@@ -1,0 +1,27 @@
+# Compile et lance les tests à chaque envoi et à chaque proposition de changement (pull request).
+# Aucun secret ici, et des droits en lecture seule : une proposition venant de n'importe qui ne peut rien publier.
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - name: Compilation
+        run: dotnet build MKWOnline.slnx -c Release
+      - name: Tests
+        run: dotnet test MKWOnline.slnx -c Release --no-build

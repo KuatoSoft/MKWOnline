@@ -47,6 +47,16 @@ Réglages à faire une fois (*Settings*) :
 
 Lien permanent de la dernière version : `https://github.com/KuatoSoft/MKWOnline/releases/latest`.
 
+**Première mise en ligne, avec GitHub Desktop** (une seule fois) :
+1. Compte GitHub → *Settings → Emails* : cocher **Keep my email addresses private** et **Block command line pushes that expose my email**. Ainsi, aucun commit ne peut publier un e-mail personnel.
+2. GitHub Desktop → *File → Add local repository* → le dossier du dépôt (celui qui contient `MKWOnline.slnx`). Ne jamais ajouter le dossier parent : il contient des documents privés.
+3. *Repository → Repository settings → Git config* : laisser la config **locale** du dépôt (auteur `KuatoSoft`, adresse `…@users.noreply.github.com`).
+4. Vérifier l'onglet *Changes* : il doit être vide. Un fichier qui y apparaît et qu'on ne connaît pas ne se commite pas.
+5. **Publish repository** → nom `MKWOnline`, compte `KuatoSoft`, **décocher « Keep this code private »**.
+6. Faire ensuite les réglages ci-dessus (immutabilité, branche protégée, signalement privé, secret scanning).
+
+Le **dépôt** est le dossier qui accueille toutes les versions futures : chaque changement y devient un commit ; chaque version publiée devient une release (onglet Releases), créée par `publier.ps1 -Upload`. Les zips ne vont jamais dans le dépôt.
+
 ## 3. Secrets : où ils vivent
 
 | Élément | Où | Secret ? | Utilisé par |

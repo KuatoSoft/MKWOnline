@@ -4,13 +4,13 @@
 # 1. Lance les tests (rien n'est publié s'ils échouent).
 # 2. Compile l'exe en un seul fichier, sans .NET à installer.
 # 3. Range la release à distribuer, toute propre, sans aucune donnée personnelle :
-#      G:\LAN ONLINE TOOL\Releases\MKW Online <version>\
+#      ..\Releases\MKW Online <version>\   (dossier voisin du dépôt)
 #        MKW Online.exe
 #        Lisez-moi.txt
 #        data\      réglages et bannis du joueur (vide au départ)
 #        logs\      journal de l'outil : le dossier à envoyer en cas de bug (vide au départ)
 #        runtime\   fichiers techniques de WPF (sans eux, .NET les mettrait dans AppData\Local\Temp)
-#      + G:\LAN ONLINE TOOL\Releases\MKW Online <version>.zip, prêt à envoyer.
+#      + ..\Releases\MKW Online <version>.zip, prêt à envoyer.
 # 4. Met à jour « Mon MKW Online\ » (l'outil de ce PC, raccourci du Bureau) en gardant ses data\ et logs\.
 #
 # Le numéro vient de <Version> dans src\MkwOnline.App\MkwOnline.App.csproj : à augmenter avant chaque publication.
@@ -86,8 +86,8 @@ Place ce dossier où tu veux (par exemple C:\Jeux\MKW Online), mais pas dans « 
 Lance « MKW Online.exe ».
 
   data\      Tes réglages et la liste de tes bannis. Garde ce dossier quand tu passes à une nouvelle version.
-  logs\      Le journal de l'outil (journal.txt). En cas de bug, envoie ce dossier :
-             il ne contient ni mot de passe, ni token.
+  logs\      Le journal de l'outil (journal.txt). En cas de bug, envoie ce dossier EN PRIVÉ sur le Discord :
+             ni mot de passe ni token dedans, mais ton pseudo Discord et les codes de tes parties.
   runtime\   Fichiers techniques nécessaires à l'affichage. Ne pas toucher.
 
 L'outil n'écrit rien ailleurs sur ton PC, sauf :
@@ -101,8 +101,8 @@ Put this folder wherever you like (for example C:\Games\MKW Online), but not in 
 Run "MKW Online.exe".
 
   data\      Your settings and your ban list. Keep this folder when you move to a new version.
-  logs\      The tool's log (journal.txt). If something goes wrong, send this folder:
-             it contains no password and no token.
+  logs\      The tool's log (journal.txt). If something goes wrong, send this folder PRIVATELY on Discord:
+             no password or token inside, but your Discord name and game codes.
   runtime\   Technical files needed for display. Do not touch.
 
 The tool writes nothing else on your PC, except:

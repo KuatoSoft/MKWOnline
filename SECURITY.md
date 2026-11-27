@@ -3,7 +3,7 @@
 ## Signaler une faille · Reporting a vulnerability
 
 Merci de **ne pas** ouvrir d'issue publique pour une faille. Utilise le bouton **« Report a vulnerability »**
-de l'onglet *Security* du dépôt (signalement privé GitHub).
+de l'onglet *Security* du dépôt (signalement privé GitHub), ou écris en message privé sur le serveur Discord du projet.
 
 *Please do **not** open a public issue for a vulnerability. Use the **"Report a vulnerability"** button in the repository's Security tab.*
 

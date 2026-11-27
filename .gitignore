@@ -31,3 +31,12 @@ logs/
 # Fichiers d'agent et d'éditeur
 .claude/
 CLAUDE.local.md
+# Relais Cloudflare : secrets locaux de wrangler, cache, dépendances
+.dev.vars
+.dev.vars.*
+.wrangler/
+node_modules/
+# Fichiers de Windows et d'éditeurs
+Thumbs.db
+desktop.ini
+*.DotSettings.user
