@@ -51,4 +51,23 @@ public class WindowZoomTests
     [InlineData(null, 1280)]     // jamais enregistrée
     public void Last_size_is_reused_when_it_still_fits(double? saved, double expected)
         => Assert.Equal(expected, StartWidth(saved, minWidth: 672, workWidth: 1920, workHeight: 1032), 0);
+
+    [Theory]
+    [InlineData(true, 1400, double.NegativeInfinity, 1400d)]       // taille normale : sa vraie largeur
+    [InlineData(false, 0, 1500, 1500d)]                             // réduite ou agrandie : sa largeur « normale »
+    [InlineData(false, 0, double.NegativeInfinity, null)]           // fenêtre déjà fermée : Windows renvoie l'infini
+    [InlineData(false, 0, double.NaN, null)]
+    public void Width_to_remember_is_never_infinite(bool normal, double actual, double restore, double? expected)
+        => Assert.Equal(expected, WidthToRemember(normal, actual, restore));
+
+    [Fact]
+    public void An_infinite_width_can_never_break_saving_the_settings()
+    {
+        // Le bug « positive and negative infinity cannot be written as valid JSON » : la largeur infinie est refusée.
+        var settings = new MkwOnline.Core.Storage.AppSettings { WindowWidth = double.NegativeInfinity };
+        Assert.Null(settings.WindowWidth);
+        using var dir = new MkwOnline.Core.Tests.Support.TempDir();
+        settings.Save(dir.File("settings.json"));
+        Assert.True(File.Exists(dir.File("settings.json")));
+    }
 }

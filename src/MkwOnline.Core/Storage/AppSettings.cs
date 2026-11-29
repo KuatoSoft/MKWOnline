@@ -27,7 +27,13 @@ public sealed class AppSettings
     public string EffectiveRelayUrl => string.IsNullOrWhiteSpace(RelayUrl) ? DefaultRelayUrl : RelayUrl;
 
     /// <summary>Largeur de la fenêtre à la dernière fermeture (la hauteur suit, au ratio 16:10). Vide = taille normale.</summary>
-    public double? WindowWidth { get; set; }
+    public double? WindowWidth
+    {
+        get => _windowWidth;
+        // Jamais de valeur infinie ou NaN : elle ferait échouer l'enregistrement de TOUS les réglages.
+        set => _windowWidth = value is { } w && double.IsFinite(w) && w > 0 ? w : null;
+    }
+    private double? _windowWidth;
 
     /// <summary>Carillon quand un joueur demande à rejoindre (activé par défaut).</summary>
     public bool JoinSound { get; set; } = true;
@@ -42,6 +48,10 @@ public sealed class AppSettings
     public string? PlayerName { get; set; }
 
     public string? GameFolder { get; set; }
+
+    /// <summary>Réglage réseau du jeu noté avant la partie, remis après (null : l'outil n'a rien changé).</summary>
+    public MkwOnline.Core.Game.GameLauncher.LanBackup? GameLanBefore { get; set; }
+
     public string? ModName { get; set; }
     public string AdapterId { get; set; } = AutoAdapter;
     public string? LastHostedNetworkId { get; set; }

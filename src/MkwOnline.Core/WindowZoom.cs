@@ -36,6 +36,17 @@ public static class WindowZoom
     /// Zoom de départ : taille normale (1), réduite seulement si l'écran est trop petit (85 % de la zone libre au plus).
     /// Jamais agrandi tout seul : sur un grand écran, tout deviendrait géant.
     /// </summary>
+    /// <summary>
+    /// Largeur à garder pour la prochaine ouverture : celle de la fenêtre en taille normale, sinon sa largeur « normale »
+    /// mémorisée par Windows (réduite ou agrandie). Null si la valeur n'a pas de sens : Windows renvoie « l'infini »
+    /// pour une fenêtre déjà fermée, et un réglage infini ne peut pas être enregistré.
+    /// </summary>
+    public static double? WidthToRemember(bool isNormal, double actualWidth, double restoreWidth)
+    {
+        var w = isNormal ? actualWidth : restoreWidth;
+        return double.IsFinite(w) && w > 0 ? w : null;
+    }
+
     public static double StartScale(double workWidth, double workHeight)
         => Math.Clamp(Math.Min(workWidth * 0.85 / BaseWidth, workHeight * 0.85 / BaseHeight), 0.6, 1.0);
 

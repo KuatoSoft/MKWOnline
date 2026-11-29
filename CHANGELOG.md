@@ -6,6 +6,20 @@ One section per published version, newest first. Each section has an `### Englis
 Une section par version publiée, la plus récente en haut, avec une partie `### English` et une partie `### Français`.
 Français simple, sans grand tiret.
 
+## 1.0.1
+
+### English
+- Fixed a crash when the app closed while minimized (for example after "Keep, I'm still playing").
+- No more sound for nothing: not after removing or refusing a player, and not when a player's connection drops for a few seconds.
+- Your network setting in the game (Automatic, Ethernet, ZeroTier) is put back exactly as it was after a game.
+- A player who asks to join a paused game is now told the game is paused.
+
+### Français
+- Correction d'un plantage à la fermeture quand l'outil était réduit (par exemple après « Garder, je joue encore »).
+- Plus de son pour rien : ni après avoir retiré ou refusé un joueur, ni quand la connexion d'un joueur décroche quelques secondes.
+- Ton réglage réseau dans le jeu (Automatique, Ethernet, ZeroTier) est remis exactement comme avant après une partie.
+- Un joueur qui demande à rejoindre une partie en pause est maintenant prévenu qu'elle est en pause.
+
 ## 1.0.0
 
 ### English

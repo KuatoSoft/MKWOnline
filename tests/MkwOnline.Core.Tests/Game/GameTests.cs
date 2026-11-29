@@ -144,4 +144,57 @@ public class GameTests
     [Fact]
     public void Without_party_mods_my_own_mods_are_still_loaded()
         => Assert.Equal(["LowGraphics"], GameLauncher.ModsToLoad([], ["LowGraphics", " "]));
+
+    [Fact]
+    public void The_players_own_network_choice_comes_back_exactly_after_the_party()
+    {
+        // Menu du jeu réglé sur l'Ethernet pour le LAN à la maison : après la partie en ligne, il doit le retrouver.
+        var (dir, game) = FakeInstall("[language]\nmenu_lang = fr\nlan = 1\n[hacks]\nlan_ip = 192.168.1.67\n");
+        using (dir)
+        {
+            var before = GameLauncher.ReadLanSettings(game);
+            GameLauncher.WriteLanSettings(game, IPAddress.Parse("172.30.4.12"));   // la partie
+            GameLauncher.RestoreLanSettings(game, before);                         // on quitte
+            var text = File.ReadAllText(game.SettingsIni);
+            Assert.Equal("1", IniFile.GetValue(text, "language", "lan"));
+            Assert.Equal("192.168.1.67", IniFile.GetValue(text, "hacks", "lan_ip"));
+            Assert.Equal("fr", IniFile.GetValue(text, "language", "menu_lang"));
+        }
+    }
+
+    [Fact]
+    public void Lines_the_player_never_had_are_removed_after_the_party()
+    {
+        // Jeu fraîchement installé, sans réglage LAN : on ne laisse pas l'IP d'une ancienne partie.
+        var (dir, game) = FakeInstall();
+        using (dir)
+        {
+            var before = GameLauncher.ReadLanSettings(game);
+            GameLauncher.WriteLanSettings(game, IPAddress.Parse("172.30.4.12"));
+            GameLauncher.RestoreLanSettings(game, before);
+            var text = File.ReadAllText(game.SettingsIni);
+            Assert.Null(IniFile.GetValue(text, "language", "lan"));
+            Assert.Null(IniFile.GetValue(text, "hacks", "lan_ip"));
+            Assert.Equal("fr", IniFile.GetValue(text, "language", "menu_lang"));
+        }
+    }
+
+    [Fact]
+    public void Nothing_is_restored_into_another_game_folder()
+    {
+        var (dir, game) = FakeInstall("[hacks]\nlan_ip = 172.30.4.12\n");
+        using (dir)
+        {
+            GameLauncher.RestoreLanSettings(game, new GameLauncher.LanBackup(@"C:\autre\mkw.ini", "1", "10.0.0.5"));
+            Assert.Equal("[hacks]\nlan_ip = 172.30.4.12\n", File.ReadAllText(game.SettingsIni));
+        }
+    }
+
+    [Fact]
+    public void RemoveKey_only_removes_that_key_in_that_section()
+    {
+        var text = "[language]\nlan = 1\nmenu_lang = fr\n[other]\nlan = 7\n";
+        Assert.Equal("[language]\nmenu_lang = fr\n[other]\nlan = 7\n", IniFile.RemoveKey(text, "language", "lan"));
+        Assert.Equal(text, IniFile.RemoveKey(text, "language", "absent"));
+    }
 }

@@ -354,6 +354,7 @@ public partial class HostView : UserControl, IPage
 
     private void Refuse_Click(object sender, RoutedEventArgs e) => OnMember(sender, async (net, node) =>
     {
+        _s.Joins.MarkHandled(node); // son PC va redemander tout seul : pas de nouveau son
         await _s.Central!.DeleteMemberAsync(net, node);
         _s.Post("Demande refusée. Pour le bloquer pour de bon : Bannir.");
     });
@@ -547,7 +548,10 @@ public partial class HostView : UserControl, IPage
     private void Remove_Click(object sender, RoutedEventArgs e) => OnMember(sender, async (net, node) =>
     {
         await _s.NoticeAsync(net, node, "removed");
-        await _s.Central!.SetAuthorizedAsync(net, node, false);
+        // Retiré de la partie (comme « Terminer ») : il ne traîne pas en faux « Veut rejoindre », et son PC qui redemande
+        // tout seul ne déclenche ni son ni message. S'il redemande vraiment plus tard, c'est une vraie demande.
+        _s.Joins.MarkHandled(node);
+        await _s.Central!.DeleteMemberAsync(net, node);
         _s.Post("Joueur retiré. Il peut redemander à entrer (Bannir pour le bloquer).");
     });
 

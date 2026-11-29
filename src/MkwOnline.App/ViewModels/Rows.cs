@@ -1,4 +1,4 @@
-using System.Windows.Media;
+﻿using System.Windows.Media;
 using MkwOnline.Core.Hosting;
 using MkwOnline.Core.ZeroTier;
 
@@ -57,8 +57,11 @@ public static class Avatars
     }
 }
 
-/// <summary>Une partie rejointe sur ce PC (écran Rejoindre).</summary>
-public sealed class JoinedRow(ZtNetwork net)
+/// <summary>
+/// Une partie rejointe sur ce PC (écran Rejoindre). <paramref name="isOpen"/> : la partie est-elle ouverte par son hôte
+/// (liste du relais) ? Null si on ne le sait pas (pas de connexion Discord).
+/// </summary>
+public sealed class JoinedRow(ZtNetwork net, bool? isOpen = null)
 {
     public string Id => net.Id;
     public string Name => net.Name.Length > 0 ? net.Name : "(sans nom)";
@@ -71,6 +74,8 @@ public sealed class JoinedRow(ZtNetwork net)
     {
         "OK" when net.IPv4 is not null => $"Prêt · {net.IPv4}",
         "OK" => "Adresse en cours…",
+        // Partie en pause (hôte absent) : sa demande attend, l'hôte la verra en cliquant « Reprendre ».
+        "ACCESS_DENIED" when isOpen == false => "En pause : l'hôte est absent",
         "ACCESS_DENIED" => "En attente de l'hôte",
         "REQUESTING_CONFIGURATION" => "Connexion…",
         "NOT_FOUND" => "Partie introuvable",

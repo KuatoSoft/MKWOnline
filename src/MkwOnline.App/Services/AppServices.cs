@@ -1,4 +1,4 @@
-using System.IO;
+﻿using System.IO;
 using System.Net;
 using MkwOnline.Core;
 using MkwOnline.Core.Game;
@@ -21,6 +21,9 @@ public sealed class AppServices : IDisposable
 
     public AppSettings Settings { get; } = AppSettings.Load();
     public BanList Bans { get; } = new();
+
+    /// <summary>Demandes pour rejoindre la partie de l'hôte (son et pastille, une seule fois par vraie demande).</summary>
+    public JoinWatch Joins { get; } = new();
 
     /// <summary>API ZeroTier Central de l'hôte. Null tant qu'aucun token n'est enregistré.</summary>
     public ZeroTierCentral? Central { get; private set; }
@@ -404,6 +407,12 @@ public sealed class AppServices : IDisposable
         if (!string.IsNullOrWhiteSpace(Settings.ModName)) personal.Add(Settings.ModName);
         var mods = GameLauncher.ModsToLoad(partyMods ?? [], personal);
         var missing = MkwOnline.Core.Hosting.PartyMods.Missing(MkwOnline.Core.Hosting.PartyMods.Clean(partyMods), game.ListMods());
+        // Le réglage réseau du joueur dans le jeu est noté une fois, avant que l'outil ne le change, pour être remis après la partie.
+        if (Settings.GameLanBefore is null)
+        {
+            Settings.GameLanBefore = GameLauncher.ReadLanSettings(game);
+            SaveSettings();
+        }
         GameLauncher.Start(game, mods, ip);
         Journal.Write($"Jeu lancé (IP {ip}){(mods.Count > 0 ? ", mods : " + string.Join(", ", GameLauncher.ModArguments(mods, game.ListMods())) : "")}.");
         LastMissingMods = missing;
@@ -424,7 +433,12 @@ public sealed class AppServices : IDisposable
     /// <summary>Coupe le mode LAN dans les réglages du jeu (après avoir quitté une partie).</summary>
     public void DisableGameLan()
     {
-        if (Game is { } game && File.Exists(game.SettingsIni)) GameLauncher.WriteLanSettings(game, null);
+        // Après la partie : le jeu retrouve exactement le réglage du joueur (menu du jeu), pas « LAN coupé ».
+        // Si l'outil n'a rien changé, il ne touche à rien.
+        if (Settings.GameLanBefore is not { } before) return;
+        if (Game is { } game) GameLauncher.RestoreLanSettings(game, before);
+        Settings.GameLanBefore = null;
+        SaveSettings();
     }
 
     public void Dispose()

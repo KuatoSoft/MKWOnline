@@ -60,4 +60,28 @@ public class JoinWatchTests
         Assert.Equal("WAVE"u8.ToArray(), wav[8..12]);
         Assert.True(wav.Length > 20_000);
     }
+
+    [Fact]
+    public void A_refused_or_removed_player_whose_pc_asks_again_does_not_ring()
+    {
+        // Le « son qui se répète tout seul » : après Refuser/Retirer, ZeroTier redemande à la place du joueur.
+        var t0 = new DateTime(2026, 11, 29, 20, 0, 0, DateTimeKind.Utc);
+        var watch = new JoinWatch();
+        watch.Update(Net, [M(Host, true), M("2222222222", false)], Host, NoBans, t0);
+        watch.MarkHandled("2222222222", t0);
+        Assert.Empty(watch.Update(Net, [M(Host, true)], Host, NoBans, t0.AddSeconds(5)));                           // supprimé
+        Assert.Empty(watch.Update(Net, [M(Host, true), M("2222222222", false)], Host, NoBans, t0.AddMinutes(1)));   // son PC redemande
+        Assert.Empty(watch.Update(Net, [M(Host, true), M("2222222222", false)], Host, NoBans, t0.AddMinutes(20)));  // toujours la même attente
+    }
+
+    [Fact]
+    public void A_real_new_request_later_still_rings()
+    {
+        var t0 = new DateTime(2026, 11, 29, 20, 0, 0, DateTimeKind.Utc);
+        var watch = new JoinWatch();
+        watch.Update(Net, [M(Host, true)], Host, NoBans, t0);
+        watch.MarkHandled("2222222222", t0);
+        Assert.Empty(watch.Update(Net, [M(Host, true)], Host, NoBans, t0.AddMinutes(11)));                         // parti
+        Assert.Single(watch.Update(Net, [M(Host, true), M("2222222222", false)], Host, NoBans, t0.AddMinutes(12))); // revient demander
+    }
 }

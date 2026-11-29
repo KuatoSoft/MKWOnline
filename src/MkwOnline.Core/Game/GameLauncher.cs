@@ -11,6 +11,31 @@ public static class GameLauncher
     public const string BackupSuffix = ".mkwonline.bak";
 
     /// <summary>
+    /// Le réglage réseau du joueur dans le jeu (menu du jeu : Automatique, Ethernet, ZeroTier…), noté avant la partie
+    /// pour être remis tel quel après. Null = la ligne n'existait pas (elle sera retirée, pas laissée).
+    /// </summary>
+    public sealed record LanBackup(string IniPath, string? Lan, string? LanIp);
+
+    public static LanBackup ReadLanSettings(GameInstall game)
+    {
+        var text = File.Exists(game.SettingsIni) ? File.ReadAllText(game.SettingsIni) : "";
+        return new LanBackup(game.SettingsIni, IniFile.GetValue(text, "language", "lan"), IniFile.GetValue(text, "hacks", "lan_ip"));
+    }
+
+    /// <summary>
+    /// Après la partie : remet exactement le réglage du joueur (y compris son IP Ethernet ou son choix « Automatique »).
+    /// Rien n'est fait si le jeu a changé de dossier entre-temps.
+    /// </summary>
+    public static void RestoreLanSettings(GameInstall game, LanBackup before)
+    {
+        if (!string.Equals(game.SettingsIni, before.IniPath, StringComparison.OrdinalIgnoreCase) || !File.Exists(game.SettingsIni)) return;
+        var text = File.ReadAllText(game.SettingsIni);
+        var updated = before.Lan is { } lan ? IniFile.SetValue(text, "language", "lan", lan) : IniFile.RemoveKey(text, "language", "lan");
+        updated = before.LanIp is { } ip ? IniFile.SetValue(updated, "hacks", "lan_ip", ip) : IniFile.RemoveKey(updated, "hacks", "lan_ip");
+        if (updated != text) AtomicFile.WriteAllText(game.SettingsIni, updated);
+    }
+
+    /// <summary>
     /// Écrit le mode LAN dans game\mkw.ini, aux mêmes endroits que le menu du jeu :
     /// [language] lan, et [hacks] lan_ip. Avec <paramref name="lanIp"/> null, le LAN est coupé.
     /// </summary>

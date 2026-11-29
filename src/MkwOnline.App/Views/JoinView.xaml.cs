@@ -1,4 +1,4 @@
-using System.Runtime.InteropServices;
+﻿using System.Runtime.InteropServices;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
@@ -30,7 +30,7 @@ public partial class JoinView : UserControl, IPage
     public async Task RefreshAsync()
     {
         var networks = await _s.Local.GetNetworksAsync();
-        _rows = networks.Select(n => new JoinedRow(n)).ToList();
+        _rows = networks.Select(n => new JoinedRow(n, IsOpen(n.Id))).ToList();
         JoinedList.ItemsSource = _rows;
         JoinEmpty.Visibility = _rows.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
         JoinedTable.Visibility = _rows.Count == 0 ? Visibility.Collapsed : Visibility.Visible;
@@ -124,7 +124,15 @@ public partial class JoinView : UserControl, IPage
         if (Validation.NormalizeNetworkId(networkId) is not { } id) return;
         await _s.JoinPartyAsync(id);
         JoinIdBox.Clear();
-        ShowFeedback("Demande envoyée. Attendez que l'hôte vous accepte.", Tone.Ok);
+        // Partie en pause (hôte absent) : on le dit, sinon le joueur attend une réponse qui ne peut pas venir.
+        if (_s.Relay is { } relay)
+        {
+            try { _parties = await relay.ListPartiesAsync(); _partiesAt = DateTime.UtcNow; RememberOpen(); }
+            catch (RelayException) { /* inconnu : message habituel */ }
+        }
+        ShowFeedback(IsOpen(id) == false
+            ? "Demande envoyée. La partie est en pause : l'hôte verra ta demande quand il la reprendra."
+            : "Demande envoyée. Attendez que l'hôte vous accepte.", IsOpen(id) == false ? Tone.Warn : Tone.Ok);
         await RefreshAsync();
     }
 
@@ -151,6 +159,7 @@ public partial class JoinView : UserControl, IPage
             {
                 _partiesAt = DateTime.UtcNow;
                 _parties = await relay.ListPartiesAsync();
+                RememberOpen();
                 ShowParties();
                 PartiesPanel.Visibility = Visibility.Visible;
             }
@@ -159,6 +168,23 @@ public partial class JoinView : UserControl, IPage
     }
 
     private IReadOnlyList<RelayParty> _parties = [];
+
+    /// <summary>
+    /// La partie est-elle ouverte par son hôte ? D'après la liste du relais (les parties en pause n'y sont pas).
+    /// Null si on ne sait pas : pas de Discord, liste pas encore lue, ou liste pleine (le relais en donne 50 au plus).
+    /// Une partie jamais vue ouverte (hôte sans Discord, par exemple) n'est pas déclarée « en pause » : on ne sait pas.
+    /// </summary>
+    private bool? IsOpen(string networkId)
+    {
+        if (_s.Relay is null || _partiesAt == default || _parties.Count >= 50) return null;
+        if (_parties.Any(p => p.NetworkId == networkId)) return true;
+        return _seenOpen.Contains(networkId) ? false : null;
+    }
+
+    /// <summary>Parties vues ouvertes dans la liste du relais (depuis le lancement de l'outil).</summary>
+    private readonly HashSet<string> _seenOpen = [];
+
+    private void RememberOpen() => _seenOpen.UnionWith(_parties.Select(p => p.NetworkId));
 
     /// <summary>Parties ouvertes, filtrées par langue parlée (Toutes / FR / EN).</summary>
     private void ShowParties()

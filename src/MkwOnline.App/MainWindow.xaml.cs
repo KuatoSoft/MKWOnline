@@ -91,7 +91,6 @@ public partial class MainWindow : Window
     // ----- Demandes pour rejoindre : son, clignotement, pastille (même outil réduit) -----
 
     private readonly DispatcherTimer _joinTimer = new() { Interval = TimeSpan.FromSeconds(5) };
-    private readonly JoinWatch _joinWatch = new();
     private readonly System.Media.SoundPlayer _chime = new(new MemoryStream(Chime.Wav()));
     private bool _watching;
 
@@ -107,13 +106,13 @@ public partial class MainWindow : Window
 
             if (_s.Central is not { } central || _s.Settings.LastHostedNetworkId is not { } id || local.All(n => n.Id != id))
             {
-                _joinWatch.Clear();
+                _s.Joins.Clear();
                 _presence.Clear();
             }
             else
             {
                 var members = await central.ListMembersAsync(id);
-                var fresh = _joinWatch.Update(id, members, _s.NodeId, _s.Bans.Nodes);
+                var fresh = _s.Joins.Update(id, members, _s.NodeId, _s.Bans.Nodes);
                 if (fresh.Count > 0) AlertJoin(fresh);
                 await WatchPresenceAsync(id, members);
                 // La carte Discord reste en vie même outil réduit (sinon le relais la retire au bout de 10 min).
@@ -124,7 +123,7 @@ public partial class MainWindow : Window
         finally
         {
             _watching = false;
-            var count = _joinWatch.PendingCount;
+            var count = _s.Joins.PendingCount;
             JoinBadge.Visibility = count > 0 ? Visibility.Visible : Visibility.Collapsed;
             JoinBadgeText.Text = count > 9 ? "9+" : count.ToString();
         }
@@ -424,8 +423,8 @@ public partial class MainWindow : Window
 
     private void Window_Closed(object? sender, EventArgs e)
     {
-        // La taille choisie en tirant le coin est gardée pour la prochaine ouverture.
-        _s.Settings.WindowWidth = WindowState == WindowState.Normal ? ActualWidth : RestoreBounds.Width;
+        // La largeur a été notée à la fermeture (Window_Closing) : ici, la fenêtre est fermée et Windows ne la donne plus.
+        if (_widthAtClose is { } w) _s.Settings.WindowWidth = w;
         _s.SaveSettings();
         _timer.Stop();
         _guardTimer.Stop();
@@ -443,9 +442,16 @@ public partial class MainWindow : Window
     private bool _guardForClosing;
     private bool _gameSeenRunning;
 
+    /// <summary>Largeur notée juste avant la fermeture, tant que Windows la connaît encore (même fenêtre réduite).</summary>
+    private double? _widthAtClose;
+
     private void Window_Closing(object? sender, CancelEventArgs e)
     {
-        if (_closeConfirmed) return;
+        if (_closeConfirmed)
+        {
+            _widthAtClose = WindowZoom.WidthToRemember(WindowState == WindowState.Normal, ActualWidth, RestoreBounds.Width);
+            return;
+        }
         e.Cancel = true;
         _ = AskBeforeCloseAsync();
     }

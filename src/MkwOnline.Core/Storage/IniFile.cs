@@ -73,6 +73,30 @@ public static class IniFile
         return Join(lines, newline, true);
     }
 
+    /// <summary>Retire une clé d'une section (rien d'autre ne bouge), et renvoie le nouveau texte.</summary>
+    public static string RemoveKey(string text, string section, string key)
+    {
+        var newline = text.Contains("\r\n") ? "\r\n" : "\n";
+        var lines = SplitLines(text);
+        var endsWithNewline = text.Length == 0 || text.EndsWith('\n');
+        var current = "";
+        var removed = false;
+        // Section de chaque ligne d'abord, puis suppression en partant de la fin (les index restent justes).
+        var sectionOf = new string[lines.Count];
+        for (var i = 0; i < lines.Count; i++)
+        {
+            if (IsHeader(lines[i].Trim(), out var name)) current = name;
+            sectionOf[i] = current;
+        }
+        for (var i = lines.Count - 1; i >= 0; i--)
+        {
+            if (!sectionOf[i].Equals(section, Ci) || !TrySplitKey(lines[i].Trim(), out var k, out _) || !k.Equals(key, Ci)) continue;
+            lines.RemoveAt(i);
+            removed = true;
+        }
+        return removed ? Join(lines, newline, endsWithNewline) : text;
+    }
+
     private static List<string> SplitLines(string text)
     {
         if (text.Length == 0) return [];
